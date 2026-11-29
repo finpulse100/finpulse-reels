@@ -1,0 +1,654 @@
+<!doctype html>
+<!--
+  FIN PULSE · 2026-11-29 Morning Reel
+  Story  : Nifty's best November in 21 years — FII record ₹1.29L Cr vs DII -₹55K Cr
+  Hook   : "Foreigners bought ₹1.3 lakh crore. Indians sold ₹55,000 crore. The index still rose 10%. One side won."
+  Palette: Forest dark #000f08 · blobs green/emerald/teal/gold
+  Music  : atlasaudio-soft-corporate-613334.mp3
+  Scenes : 6 · DURS [7, 7, 7, 7.5, 7, 9.5] = 45 s
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fin Pulse · Nov Record</title>
+<style>
+:root {
+  --bg: #000f08;
+  --acc: #10b981;
+  --acc2: #f59e0b;
+  --ink: #001809;
+  --ink-dim: rgba(0, 24, 9, 0.72);
+  --chip-bg: #012e14;
+  --chip-ink: #6ee7b7;
+  --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+.frame {
+  position: relative; width: 1080px; height: 1920px;
+  container-type: inline-size; overflow: hidden;
+  background: var(--bg); font-family: var(--font); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.blob { position: absolute; border-radius: 50%; will-change: transform; }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.on { display: block; }
+.inner {
+  position: absolute; inset: 0;
+  padding: 17cqw 11cqw 30cqw 6cqw;
+  display: flex; flex-direction: column;
+  justify-content: center; gap: 3.5cqw; min-width: 0;
+}
+
+/* Handle */
+.handle {
+  position: absolute; bottom: 31cqw; right: 12cqw;
+  font-size: 3.4cqw; font-weight: 800;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  z-index: 10;
+}
+
+/* Tag-pill */
+.tag-pill {
+  position: relative; align-self: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 2.4cqw;
+  padding: 2.2cqw 6cqw; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.52));
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border: 1.5px solid rgba(255,255,255,0.92);
+  box-shadow: 0 2cqw 6cqw rgba(0,0,0,0.5), inset 0 0.5cqw 1cqw rgba(255,255,255,0.95);
+  color: var(--ink); font-size: 4.6cqw; font-weight: 800; line-height: 1.2;
+  white-space: nowrap; flex: none;
+}
+.tag-pill::before {
+  content: ""; position: absolute; inset: 1cqw; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.75); pointer-events: none;
+}
+.dot { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--acc); flex: none; }
+
+/* Headline */
+.h {
+  margin: 0; text-align: center; color: #fff;
+  font-size: 8.8cqw; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; text-wrap: balance; flex: none;
+  text-shadow: 0 0.6cqw 2.4cqw rgba(0,0,0,0.5);
+}
+.h .w { display: inline-block; }
+.h.sm { font-size: 7.6cqw; }
+
+/* Glass cards */
+.glass {
+  position: relative; overflow: hidden;
+  background: rgba(255,255,255,0.88);
+  border: 3px solid rgba(255,255,255,0.95);
+  border-radius: 4cqw;
+  box-shadow: 0 2cqw 7cqw rgba(0,0,0,0.5);
+}
+.glass.dim { background: rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.6); }
+.glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.5) 50%, transparent 62%);
+  transform: translateX(var(--sw, -130%));
+}
+.card { padding: 4cqw; display: flex; flex-direction: column; gap: 2cqw; flex: none; }
+.lab { font-size: 3.6cqw; font-weight: 700; color: var(--ink-dim); line-height: 1.2; }
+.val { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.big { font-size: 7.4cqw; }
+.mid { font-size: 5.6cqw; }
+.sm2 { font-size: 4.6cqw; }
+
+/* Row chips */
+.row-chip {
+  display: flex; align-items: center; gap: 3cqw;
+  padding: 2.4cqw 3.6cqw; flex: none;
+}
+.ic {
+  flex: none; width: 9cqw; height: 9cqw; border-radius: 50%;
+  background: var(--chip-bg); display: grid; place-items: center;
+}
+.ic svg { width: 56%; height: 56%; stroke: var(--chip-ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic svg .f { fill: var(--chip-ink); stroke: none; }
+.row-chip .ic { width: 8.6cqw; height: 8.6cqw; }
+.row-chip span.t { font-size: 4.3cqw; font-weight: 800; line-height: 1.15; color: var(--ink); }
+
+/* 2×2 grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3cqw; flex: none; }
+.pillar { padding: 3cqw 3.4cqw; display: flex; flex-direction: column; gap: 2cqw; }
+.pillar .val { font-size: 5.4cqw; }
+.pillar .ic { width: 8.6cqw; height: 8.6cqw; }
+
+/* Tick (checkmarks for S6) */
+.tick { display: flex; align-items: center; gap: 3cqw; }
+.tick span.t { font-size: 4.4cqw; font-weight: 800; line-height: 1.15; color: var(--ink); }
+.tick .ic { width: 8cqw; height: 8cqw; }
+
+/* Alert stamp (S1) */
+.alert-stamp {
+  align-self: center; padding: 2.2cqw 5.6cqw; border-radius: 2cqw;
+  background: rgba(220,38,38,0.9); color: #fff;
+  font-size: 5.8cqw; font-weight: 900; letter-spacing: 0.04em;
+  box-shadow: 0 0 3cqw rgba(220,38,38,0.7), 0 0 8cqw rgba(220,38,38,0.4);
+  flex: none; text-align: center;
+  transform-origin: center;
+}
+
+/* Stat cards row (S1) */
+.cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5cqw; flex: none; }
+.card-sm { padding: 3cqw 2.5cqw; display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; text-align: center; }
+.card-sm .ic { width: 8cqw; height: 8cqw; }
+.card-sm .cnt-label { font-size: 3.2cqw; font-weight: 700; color: var(--ink-dim); }
+.card-sm .cnt-val { font-size: 4.4cqw; font-weight: 900; color: var(--ink); line-height: 1.1; }
+
+/* Countdown */
+.countdown-wrap { align-self: center; flex: none; }
+#cd-svg { display: block; width: 15cqw; height: 15cqw; }
+
+/* Digit reveal */
+.digit-reveal {
+  align-self: center; display: flex; gap: 0;
+  font-size: 11cqw; font-weight: 900; color: #fff; letter-spacing: -0.03em;
+  text-shadow: 0 0 4cqw rgba(16,185,129,0.6);
+  line-height: 1; flex: none;
+}
+.dr { display: inline-block; }
+
+/* S1 subline */
+.s1-sub { text-align: center; color: rgba(255,255,255,0.75); font-size: 4cqw; font-weight: 700; flex: none; }
+
+/* Bar chart container */
+.bar-wrap { display: flex; align-items: flex-end; gap: 4cqw; justify-content: center; padding: 2cqw; flex: none; }
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 2cqw; }
+.bar-col .bar-label { font-size: 3.4cqw; font-weight: 700; color: var(--ink-dim); }
+.bar-col .bar-val { font-size: 4.2cqw; font-weight: 900; color: var(--ink); }
+.bar { width: 14cqw; border-radius: 1.5cqw 1.5cqw 0 0; }
+.bar.buy { background: linear-gradient(180deg, #34d399, #10b981); }
+.bar.sell { background: linear-gradient(180deg, #f87171, #ef4444); border-radius: 0 0 1.5cqw 1.5cqw; }
+
+/* S2 counter */
+.fii-big { font-size: 6.8cqw; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.entity-label { font-size: 3.4cqw; font-weight: 700; color: var(--ink-dim); }
+
+/* S6 follow card */
+.follow-card {
+  background: var(--chip-bg); border: 2px solid rgba(16,185,129,0.4);
+  border-radius: 4cqw; padding: 4cqw 4.5cqw;
+  display: flex; align-items: center; justify-content: space-between; gap: 3cqw;
+  flex: none;
+}
+.follow-left { display: flex; flex-direction: column; gap: 1.2cqw; }
+.follow-left .fl-title { font-size: 5.2cqw; font-weight: 900; color: var(--chip-ink); }
+.follow-left .fl-sub { font-size: 3.4cqw; font-weight: 700; color: rgba(110,231,183,0.7); }
+.follow-btn {
+  padding: 2.2cqw 4.4cqw; border-radius: 999px;
+  background: var(--acc); color: #000;
+  font-size: 3.8cqw; font-weight: 900;
+  white-space: nowrap; flex: none;
+}
+
+/* Per-scene tweaks */
+#s1 .inner { gap: 3cqw; justify-content: flex-start; padding-top: 18cqw; }
+#s2 .inner { gap: 4cqw; }
+#s3 .inner { gap: 3cqw; }
+#s3 .row-chip { padding: 2cqw 3.4cqw; }
+#s4 .inner { gap: 3.5cqw; }
+#s5 .inner { gap: 4.5cqw; }
+#s6 .inner { gap: 5cqw; }
+
+.disclaimer { text-align: center; font-size: 3.4cqw; font-weight: 700; color: var(--ink-dim); flex: none; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div class="blob" id="b4"></div>
+  <canvas id="grain" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0.05;pointer-events:none;z-index:999;mix-blend-mode:overlay"></canvas>
+
+  <!-- ═══ SCENE 1 · Hook A ═══ -->
+  <section class="scene" id="s1">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>NOVEMBER RECORD</div>
+      <div class="alert-stamp" id="stamp1">⚡ NOV 2026</div>
+      <h2 class="h sm" data-split="0.6">Best November since 2005</h2>
+      <div class="cards-row">
+        <div class="glass card-sm" data-a="pop:0.65:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg></span>
+          <span class="cnt-label">FII BOUGHT</span>
+          <span class="cnt-val" id="fii-ctr-s1">₹0 Cr</span>
+        </div>
+        <div class="glass card-sm" data-a="pop:0.9:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l4 8 4-4 4 6 4-10"/></svg></span>
+          <span class="cnt-label">DII SOLD</span>
+          <span class="cnt-val">₹55K Cr</span>
+        </div>
+        <div class="glass card-sm" data-a="pop:1.15:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+          <span class="cnt-label">NOV GAIN</span>
+          <span class="cnt-val">10%+</span>
+        </div>
+      </div>
+      <div class="countdown-wrap" data-a="pop:1.5:0.4">
+        <svg id="cd-svg" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3.5"/>
+          <circle id="cd-arc" cx="24" cy="24" r="20" fill="none" stroke="#f59e0b" stroke-width="4"
+            stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="0"
+            transform="rotate(-90 24 24)"/>
+          <text id="cd-num" x="24" y="30" font-size="18" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui">5</text>
+        </svg>
+      </div>
+      <div class="digit-reveal">
+        <span id="dr0" class="dr" style="opacity:0">2</span>
+        <span id="dr1" class="dr" style="opacity:0">1</span>
+        <span id="dr2" class="dr" style="opacity:0;width:3cqw"> </span>
+        <span id="dr3" class="dr" style="opacity:0">Y</span>
+        <span id="dr4" class="dr" style="opacity:0">R</span>
+        <span id="dr5" class="dr" style="opacity:0">S</span>
+      </div>
+      <p class="s1-sub" id="s1-sub" style="opacity:0">Here's how it happened →</p>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══ SCENE 2 · FII vs DII ═══ -->
+  <section class="scene" id="s2">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>FII RECORD</div>
+      <h2 class="h" data-split="0.35">Foreigners bought. Indians sold. Nifty rose.</h2>
+      <div class="glass card" data-a="pop:1.0:0.7">
+        <p class="entity-label">NSE · Nifty 50 · November 2026</p>
+        <p class="lab">Total FII equity inflow (Nov 2026)</p>
+        <p class="fii-big" id="fii-ctr-s2">₹0 Cr</p>
+        <p class="lab" style="font-size:3.2cqw;color:#059669">🏆 Highest monthly FII inflow on record</p>
+      </div>
+      <div class="bar-wrap glass card" data-a="pop:1.5:0.6" style="padding:3cqw 2cqw">
+        <div class="bar-col">
+          <div class="bar buy" id="bar-buy" style="height:0;width:14cqw"></div>
+          <p class="bar-val" style="color:#10b981">+₹1.3L Cr</p>
+          <p class="bar-label">FII Inflow</p>
+        </div>
+        <div class="bar-col">
+          <div class="bar sell" id="bar-sell" style="height:0;width:14cqw;border-radius:0 0 1.5cqw 1.5cqw;align-self:flex-start"></div>
+          <p class="bar-val" style="color:#ef4444">-₹55K Cr</p>
+          <p class="bar-label">DII Outflow</p>
+        </div>
+      </div>
+      <div class="glass card dim" data-a="pop:2.6:0.5" style="padding:2.4cqw 3.6cqw">
+        <p style="font-size:4.2cqw;font-weight:800;color:#fff;text-align:center">Best November since 2005 — 21 years</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══ SCENE 3 · WHY ═══ -->
+  <section class="scene" id="s3">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>WHY IT HAPPENED</div>
+      <h2 class="h sm" data-split="0.35">Three signals drove November's rally</h2>
+      <div class="glass row-chip" data-a="right:1.0:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+        <span class="t">Nasdaq +6.68% — global risk-on signal for FIIs</span>
+      </div>
+      <div class="glass row-chip" data-a="right:1.5:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><text x="12" y="16" font-size="6" text-anchor="middle" fill="currentColor">₹</text></svg></span>
+        <span class="t">USD/INR stabilized at ₹92.99 — reduced currency risk</span>
+      </div>
+      <div class="glass row-chip" data-a="right:2.0:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
+        <span class="t">FIIs bought for 19 consecutive sessions — ₹1.3L Cr streak</span>
+      </div>
+      <div class="glass card dim" data-a="pop:2.6:0.5" style="padding:2.6cqw 3.6cqw">
+        <p style="font-size:4cqw;font-weight:800;color:#fff;text-align:center">Combined effect: ₹34 lakh crore added to BSE investor wealth</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══ SCENE 4 · What It Means For YOU ═══ -->
+  <section class="scene" id="s4">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>FOR YOUR PORTFOLIO</div>
+      <h2 class="h sm" data-split="0.35">What November's record means for you</h2>
+      <div class="glass card" data-a="pop:1.0:0.6">
+        <div style="display:flex;align-items:center;gap:2.5cqw">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9 1.2 6.9L12 18l-6.2 3.1 1.2-6.9-5-4.9 6.9-1z"/></svg></span>
+          <div>
+            <p class="lab">SIP investors</p>
+            <p class="val sm2">Oct SIPs are now +10%+. Consistency wins.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:1.6:0.6">
+        <div style="display:flex;align-items:center;gap:2.5cqw">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/><path d="M3 7l4 8 4-4 4 6 4-10" opacity="0.3"/></svg></span>
+          <div>
+            <p class="lab">FII vs DII for December</p>
+            <p class="val sm2">DIIs booked ₹55K Cr. They may step in if FIIs exit.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:2.2:0.6">
+        <div style="display:flex;align-items:center;gap:2.5cqw">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2" class="f"/></svg></span>
+          <div>
+            <p class="lab">RBI MPC meets Dec 2–4</p>
+            <p class="val sm2">Rate decision on Dec 4. Rate-sensitives in focus.</p>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer" data-a="pop:3.0:0.4">Educational content only.</p>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══ SCENE 5 · The Numbers ═══ -->
+  <section class="scene" id="s5">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>THE NUMBERS</div>
+      <h2 class="h" data-split="0.35">November's scorecard</h2>
+      <div class="grid2">
+        <div class="glass card pillar" data-a="pop:1.0:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+          <p class="val" style="font-size:4.4cqw" id="fii-ctr-s5">₹0 Cr</p>
+          <p class="lab">FII bought (record)</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.3:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><polyline points="1 6 10.5 15.5 15.5 10.5 23 18"/><polyline points="7 18 1 18 1 12"/></svg></span>
+          <p class="val" style="font-size:4.4cqw">₹55,453 Cr</p>
+          <p class="lab">DII sold (profit-booked)</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.6:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg></span>
+          <p class="val" style="font-size:4.4cqw">₹34L Cr</p>
+          <p class="lab">Wealth added to BSE</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.9:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg></span>
+          <p class="val" style="font-size:4.4cqw">25,607</p>
+          <p class="lab">Nifty close (Nov 27)</p>
+        </div>
+      </div>
+      <div class="glass card dim" data-a="pop:2.8:0.5" style="padding:2.4cqw 3.6cqw;text-align:center">
+        <p style="font-size:4.4cqw;font-weight:800;color:#fff">Best November since 2005 · 21-year high</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══ SCENE 6 · CTA · NO EXIT FADE ═══ -->
+  <section class="scene" id="s6">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>WHAT'S NEXT</div>
+      <h2 class="h sm" data-split="0.35">Watch these in December</h2>
+      <div class="glass card" style="gap:3.4cqw" data-a="pop:0.8:0.6">
+        <div class="tick" data-a="right:1.1:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck0" pathLength="1" d="M5 12.5l4.5 4.5 9-10" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="t">Nov 30: Q2 FY27 GDP data (forecast 7.5–7.8%)</span>
+        </div>
+        <div class="tick" data-a="right:1.65:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck1" pathLength="1" d="M5 12.5l4.5 4.5 9-10" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="t">Dec 1: Auto sales + PMI + GST collections</span>
+        </div>
+        <div class="tick" data-a="right:2.2:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck2" pathLength="1" d="M5 12.5l4.5 4.5 9-10" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="t">Dec 4: RBI rate decision — rally's next catalyst</span>
+        </div>
+      </div>
+      <div class="follow-card" data-a="pop:3.0:0.6">
+        <div class="follow-left">
+          <span class="fl-title">@finpulsemarkets</span>
+          <span class="fl-sub">Follow for daily market reels</span>
+        </div>
+        <div class="follow-btn">Follow + Share</div>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+</div><!-- /frame -->
+
+<script>
+var DURS   = [7, 7, 7, 7.5, 7, 9.5];
+var OUT    = 0.4;
+var STARTS = []; (function(){ var a=0; DURS.forEach(function(d){ STARTS.push(a); a+=d; }); })();
+window.TOTAL = DURS.reduce(function(a,b){ return a+b; }, 0);
+
+var clamp = function(x,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return Math.min(b,Math.max(a,x)); };
+var E = {
+  outCubic: function(x){ return 1-Math.pow(1-x,3); },
+  outBack:  function(x){ var s=1.5,c=s+1; return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2); },
+  inCubic:  function(x){ return x*x*x; },
+  inOut:    function(x){ return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+};
+var $ = function(id){ return document.getElementById(id); };
+var fmt = function(n){ return '₹'+Math.round(n).toLocaleString('en-IN')+' Cr'; };
+
+// ----- Grain canvas -----
+var grain = $('grain'), gCtx = grain.getContext('2d');
+grain.width = 1080; grain.height = 1920;
+function drawGrain(){
+  var id = gCtx.createImageData(1080, 1920);
+  var d = id.data;
+  for(var i=0;i<d.length;i+=4){ var v=Math.random()*255|0; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+  gCtx.putImageData(id, 0, 0);
+}
+
+// ----- Split headlines -----
+document.querySelectorAll('.h[data-split]').forEach(function(h){
+  var base = parseFloat(h.getAttribute('data-split'));
+  var words = h.textContent.trim().split(/\s+/);
+  h.textContent = '';
+  words.forEach(function(w,i){
+    var s = document.createElement('span'); s.className='w'; s.textContent=w;
+    s._a = { k:'up', s: base+i*0.08, d:0.6 };
+    h.appendChild(s);
+    if(i<words.length-1) h.appendChild(document.createTextNode(' '));
+  });
+});
+
+// ----- Collect animated elements -----
+var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els = [];
+  sc.querySelectorAll('[data-a]').forEach(function(el){
+    var p = el.getAttribute('data-a').split(':');
+    el._a = { k:p[0], s:parseFloat(p[1]), d:parseFloat(p[2]) };
+    sc._els.push(el);
+  });
+  sc.querySelectorAll('.h .w').forEach(function(el){ sc._els.push(el); });
+  sc._glass = Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+});
+
+function applyAnim(el,t){
+  var a=el._a, p=clamp((t-a.s)/a.d), e=E.outCubic(p), b=E.outBack(p), o=clamp(p*2), x=0, y=0, s=1;
+  if(a.k==='pop'){ s=0.86+0.14*b; y=(1-e)*6; }
+  else if(a.k==='up'){ y=(1-e)*7; }
+  else if(a.k==='drop'){ y=-(1-e)*6; s=0.94+0.06*b; }
+  else if(a.k==='left'){ x=-(1-e)*18; }
+  else if(a.k==='right'){ x=(1-e)*18; }
+  el.style.opacity = o;
+  el.style.transform = 'translate('+x.toFixed(2)+'cqw,'+y.toFixed(2)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+// ----- Blobs -----
+function blob(el, color, sz, x, y){
+  el.style.width=sz+'cqw'; el.style.height=sz+'cqw';
+  el.style.left=x+'cqw'; el.style.top=y+'cqw';
+  el.style.background='radial-gradient(closest-side,'+color+' 0%,'+color+' 38%,rgba(0,0,0,0) 100%)';
+}
+blob($('b1'), 'rgba(16,185,129,0.70)', 140, -50, -50);
+blob($('b2'), 'rgba(245,158,11,0.60)',  90,  60,  60);
+blob($('b3'), 'rgba(5,150,105,0.65)',  120,  60, 110);
+blob($('b4'), 'rgba(16,185,129,0.50)',  80, -20, 140);
+function orbs(T){
+  $('b1').style.transform='translate('+(9*Math.sin(T*0.45)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.38)).toFixed(2)+'cqw)';
+  $('b2').style.transform='translate('+(-10*Math.sin(T*0.36+1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.41)).toFixed(2)+'cqw)';
+  $('b3').style.transform='translate('+(10*Math.cos(T*0.33)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.4+2)).toFixed(2)+'cqw)';
+  $('b4').style.transform='translate('+(-8*Math.cos(T*0.5+1)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.47)).toFixed(2)+'cqw)';
+}
+
+// ======= SCENE FUNCTIONS =======
+
+// S1 — Hook A
+function s1(t){
+  // Alert stamp snap-in (scale 1.9→1, rotation snap)
+  var stamp=$('stamp1'), sp=clamp((t-0.1)/0.4);
+  var sc2 = 1+(1.9-1)*(1-E.outBack(sp));
+  var rot = (1-E.outCubic(sp))*8;
+  stamp.style.opacity = Math.min(1, sp*3).toFixed(3);
+  stamp.style.transform = 'scale('+sc2.toFixed(4)+') rotate('+rot.toFixed(2)+'deg)';
+
+  // FII counter on card 1
+  var cp = clamp((t-0.6)/0.6);
+  if($('fii-ctr-s1')) $('fii-ctr-s1').textContent = fmt(129579*E.outCubic(cp));
+
+  // Countdown circle 5→1 (runs from t=1.4 to t=5.4)
+  var cd_p = clamp((t-1.4)/4);
+  var countdown = Math.max(1, Math.ceil(5-Math.max(0,t-1.4)));
+  if($('cd-num')) $('cd-num').textContent = countdown;
+  var arc=$('cd-arc'), circ=125.66;
+  if(arc){
+    arc.setAttribute('stroke-dashoffset', (circ*cd_p).toFixed(2));
+    arc.setAttribute('stroke', cd_p>0.75?'#ef4444':'#f59e0b');
+  }
+
+  // Digit reveal "21 YRS" starts at t=4.6
+  ['dr0','dr1','dr2','dr3','dr4','dr5'].forEach(function(id,i){
+    var el=$('d'+id.slice(2)); // dr0 → dr.slice(2)=0, actually el=$('dr'+i)
+    el = document.getElementById(id);
+    if(el){
+      var dp=clamp((t-4.6-i*0.15)/0.22);
+      el.style.opacity = E.outCubic(dp).toFixed(3);
+      el.style.transform = 'translateY('+((1-E.outCubic(dp))*6).toFixed(2)+'cqw)';
+    }
+  });
+
+  // Subline at t=5.8
+  var sub=$('s1-sub');
+  if(sub) sub.style.opacity = clamp((t-5.8)/0.4).toFixed(3);
+}
+
+// S2 — FII Record
+function s2(t){
+  // FII counter 0 → 1,29,579
+  var cp = clamp((t-1.0)/1.2);
+  var el = $('fii-ctr-s2');
+  if(el) el.textContent = fmt(129579*E.outCubic(cp));
+
+  // Bar chart: buy bar rises, sell bar drops
+  var bb = $('bar-buy'), bs = $('bar-sell');
+  var bp = clamp((t-1.5)/1.0);
+  if(bb) bb.style.height = (20*E.outCubic(bp)).toFixed(1)+'cqw';
+  var sp2 = clamp((t-1.7)/0.8);
+  if(bs) bs.style.height = (8*E.outCubic(sp2)).toFixed(1)+'cqw';
+}
+
+// S3 — Why (no custom JS needed; data-a handles it)
+function s3(t){}
+
+// S4 — What it means (no custom JS needed; data-a handles it)
+function s4(t){}
+
+// S5 — Numbers
+function s5(t){
+  // FII counter on grid
+  var cp = clamp((t-1.0)/1.2);
+  var el = $('fii-ctr-s5');
+  if(el) el.textContent = fmt(129579*E.outCubic(cp));
+}
+
+// S6 — CTA (checkmarks drawn via data-a + stroke-dashoffset)
+var cks = Array.prototype.slice.call(document.querySelectorAll('.ck0,.ck1,.ck2'));
+cks.forEach(function(c){ c.style.strokeDasharray='1'; c.style.strokeDashoffset='1'; });
+function s6(t){
+  ['.ck0','.ck1','.ck2'].forEach(function(cls,i){
+    var el = document.querySelector(cls);
+    if(el) el.style.strokeDashoffset = (1-E.outCubic(clamp((t-(1.3+i*0.55))/0.4))).toFixed(3);
+  });
+}
+
+var FX = [s1, s2, s3, s4, s5, s6];
+
+// ----- Audio engine (SFX for playback preview; not used in render) -----
+var AC = null, SFX_CUES = [], SFX_FIRED = {};
+var SFX_DATA = {
+  whoosh:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  tick:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  beep:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  final_beep:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  reveal_whoosh:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  impact:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  swoosh:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  glass_pop:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  ding:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',
+  pulse:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA='
+};
+function cue(T, name, vol){ SFX_CUES.push({T:T,name:name,vol:vol||1}); }
+// S1 cues
+cue(0.1,'whoosh',0.8); cue(0.65,'tick',0.5); cue(0.9,'tick',0.5); cue(1.15,'tick',0.5);
+cue(1.4,'beep',0.6); cue(2.4,'tick',0.4); cue(3.4,'tick',0.4); cue(4.4,'tick',0.4);
+cue(4.6,'reveal_whoosh',0.9); cue(5.8,'ding',0.7);
+// S2 cues
+cue(7.0,'swoosh',0.7); cue(8.0,'glass_pop',0.6); cue(9.0,'impact',0.5);
+// S3 cues
+cue(14.0,'whoosh',0.5); cue(15.0,'whoosh',0.5); cue(16.0,'whoosh',0.5);
+// S4 cues
+cue(21.0,'glass_pop',0.5); cue(22.5,'glass_pop',0.5); cue(24.0,'glass_pop',0.5);
+// S5 cues
+cue(28.5,'impact',0.6); cue(29.5,'beep',0.5);
+// S6 cues
+cue(36.5,'ding',0.7); cue(37.0,'ding',0.7); cue(37.5,'ding',0.7); cue(39.0,'pulse',0.8);
+
+document.body.addEventListener('click', function initAudio(){
+  document.body.removeEventListener('click', initAudio);
+  AC = new AudioContext();
+}, {once:true});
+
+// ======= MASTER setT =======
+window.setT = function(T){
+  drawGrain();
+  orbs(T);
+  var i=0; for(var k=0;k<STARTS.length;k++) if(T>=STARTS[k]-1e-6) i=k;
+  var t = T - STARTS[i], d = DURS[i], isLast = (i===5);
+  scenes.forEach(function(sc,k){ sc.classList.toggle('on', k===i); });
+  var sc = scenes[i];
+  sc._els.forEach(function(el){ applyAnim(el,t); });
+  FX[i](t);
+  sc._glass.forEach(function(g,gi){
+    var q = ((t*0.45+gi*0.27)%1);
+    g.style.setProperty('--sw', (q<0.45?(-130+260*(q/0.45)):160).toFixed(1)+'%');
+  });
+  if(!isLast){
+    var o=clamp((t-(d-OUT))/OUT), inner=sc.querySelector('.inner');
+    inner.style.opacity = (1-E.inCubic(o)).toFixed(3);
+    inner.style.transform = 'translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+  }
+  var pill=sc.querySelector('.tag-pill');
+  if(pill){ pill.style.transform=pill.style.transform.replace(/ translateY\([^)]*\)/,'') + ' translateY('+( Math.sin(T*2)*0.5).toFixed(3)+'cqw)'; }
+
+  // Fire SFX cues (playback only)
+  if(AC){
+    SFX_CUES.forEach(function(c){
+      var key=T.toFixed(2)+c.name;
+      if(!SFX_FIRED[key] && T>=c.T && T<c.T+0.1){
+        SFX_FIRED[key]=1;
+        try{
+          var ab = Uint8Array.from(atob(SFX_DATA[c.name].split(',')[1]),function(x){return x.charCodeAt(0);}).buffer;
+          AC.decodeAudioData(ab,function(buf){
+            var src=AC.createBufferSource(); src.buffer=buf;
+            var g=AC.createGain(); g.gain.value=c.vol;
+            src.connect(g); g.connect(AC.destination); src.start(0);
+          });
+        }catch(e){}
+      }
+    });
+  }
+};
+
+setT(0.5);
+</script>
+</body>
+</html>
