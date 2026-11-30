@@ -16,6 +16,7 @@ scratchpad/
 
 # Render intermediates — never committed
 frames/
+frames_*/
 contact-sheet*.jpg
 contact-sheet*.png
 ck_s*.png
