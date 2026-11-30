@@ -1,0 +1,629 @@
+<!doctype html>
+<!--
+  FIN PULSE · 2026-11-30 Morning · Tata Sons IPO Board Meeting
+  Hook A (morning) · Deep navy palette · 45s · DURS [7,7,7,7.5,7,9.5]
+  Music: apalonbeats-soft-background-music-576280.mp3
+  Hook: "Valued at ₹18 lakh crore. Never listed. The RBI just said: not anymore."
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fin Pulse · Tata Sons IPO Reel</title>
+<style>
+  :root {
+    --bg: #000a1a;
+    --ink: #030f1a;
+    --ink-dim: rgba(3,15,26,0.80);
+    --acc: #3b82f6;
+    --acc2: #06b6d4;
+    --red: #ef4444;
+    --red2: #f97316;
+    --gold: #f59e0b;
+    --font: 'Inter','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;}
+  .frame{position:relative;width:1080px;height:1920px;container-type:inline-size;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);font-variant-numeric:tabular-nums;}
+
+  /* Blobs */
+  .blob{position:absolute;border-radius:50%;will-change:transform;}
+
+  /* Scenes */
+  .scene{position:absolute;inset:0;display:none;}
+  .scene.on{display:block;}
+
+  /* Safe zone: padding 17cqw top, 11cqw right, 30cqw bottom, 6cqw left */
+  .inner{position:absolute;inset:0;padding:17cqw 11cqw 30cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw;min-width:0;}
+
+  /* Handle bottom-right */
+  .handle{position:absolute;bottom:3.2cqw;right:3.6cqw;font-size:3.0cqw;font-weight:800;color:rgba(255,255,255,0.72);letter-spacing:0.01em;z-index:10;}
+
+  /* Tag pill */
+  .tag-pill{position:relative;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:2.6cqw;padding:2.4cqw 6.4cqw;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,0.80),rgba(255,255,255,0.50));backdrop-filter:blur(40px) saturate(100%);-webkit-backdrop-filter:blur(40px) saturate(100%);border:1.5px solid rgba(255,255,255,0.90);box-shadow:0 2cqw 6cqw rgba(0,0,0,0.45),inset 0 0.5cqw 1cqw rgba(255,255,255,0.95),inset 0 -0.7cqw 1.4cqw rgba(3,15,26,0.14);color:var(--ink);font-size:4.6cqw;font-weight:800;line-height:1.2;white-space:nowrap;flex:none;}
+  .tag-pill::before{content:"";position:absolute;inset:1cqw;border-radius:999px;border:1px solid rgba(255,255,255,0.75);pointer-events:none;}
+  .dot{position:relative;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--acc);}
+
+  /* Headlines */
+  .h{margin:0;text-align:center;color:#fff;font-size:8.8cqw;font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-wrap:balance;flex:none;text-shadow:0 0.6cqw 2.4cqw rgba(0,0,0,0.5);}
+  .h .w{display:inline-block;}
+
+  /* Glass cards */
+  .frame .glass{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);border:3px solid rgba(255,255,255,0.95);border-radius:4cqw;box-shadow:0 2cqw 7cqw rgba(0,0,0,0.5);}
+  .frame .glass.dim{background:rgba(255,255,255,0.4);}
+  .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.5) 50%,transparent 62%);transform:translateX(var(--sw,-130%));}
+
+  .card{padding:4.2cqw;display:flex;flex-direction:column;gap:2.4cqw;min-width:0;flex:none;}
+  .lab{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim);}
+  .val{margin:0;font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);}
+  .big{font-size:7.4cqw;}
+  .mid{font-size:5.6cqw;}
+  .sub{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim);}
+
+  /* Row chips */
+  .row-chip{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.6cqw;flex:none;}
+  .ic{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:rgba(3,15,26,0.08);display:grid;place-items:center;}
+  .ic svg{width:56%;height:56%;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .ic svg .f{fill:var(--acc);stroke:none;}
+  .row-chip span.t{font-size:4.3cqw;font-weight:800;line-height:1.15;color:var(--ink);}
+
+  /* Grid 2x2 */
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;flex:none;}
+  .pillar{padding:3cqw 3.4cqw;align-items:flex-start;gap:2cqw;}
+  .pillar .val{font-size:5.4cqw;}
+  .pillar .lab{font-size:3.2cqw;}
+
+  /* Tick (CTA scene) */
+  .tick{display:flex;align-items:center;gap:3cqw;}
+  .tick span.t{font-size:4.4cqw;font-weight:800;line-height:1.15;color:var(--ink);}
+  .tick .ic{width:8cqw;height:8cqw;}
+
+  /* Follow card */
+  .follow-card{background:rgba(3,15,26,0.88);border:2px solid rgba(59,130,246,0.6);border-radius:4cqw;padding:3.6cqw 4cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw;}
+  .follow-card .fh{color:#fff;font-size:5.2cqw;font-weight:800;text-align:center;}
+  .follow-card .fh2{color:var(--acc2);font-size:4.2cqw;font-weight:700;text-align:center;}
+  .follow-card .fsub{color:rgba(255,255,255,0.65);font-size:3.4cqw;font-weight:700;text-align:center;}
+
+  /* Alert stamp */
+  .alert-wrap{align-self:center;display:flex;flex-direction:column;align-items:center;gap:1.8cqw;}
+  .alert-stamp{display:inline-flex;align-items:center;justify-content:center;padding:2cqw 7cqw;border-radius:2cqw;background:var(--red);border:4px solid #fff;font-size:7cqw;font-weight:900;letter-spacing:0.08em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.6);box-shadow:0 0 3cqw 1cqw rgba(239,68,68,0.5),0 2cqw 6cqw rgba(0,0,0,0.4);}
+  .alert-sub{color:rgba(255,255,255,0.90);font-size:4.4cqw;font-weight:800;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,0.6);}
+
+  /* Stat cards row */
+  .stat-row{display:flex;gap:2.4cqw;flex:none;}
+  .stat-card{flex:1;min-width:0;background:rgba(255,255,255,0.88);border:2.5px solid rgba(255,255,255,0.95);border-radius:3.2cqw;padding:3cqw 2.4cqw;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;text-align:center;}
+  .stat-card .sv{font-size:5.2cqw;font-weight:900;color:var(--ink);letter-spacing:-0.02em;line-height:1;}
+  .stat-card .sl{font-size:2.8cqw;font-weight:700;color:var(--ink-dim);line-height:1.2;}
+  .stat-card svg{width:7cqw;height:7cqw;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* Countdown circle */
+  .countdown-wrap{align-self:center;position:relative;width:28cqw;height:28cqw;}
+  .countdown-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  .countdown-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12cqw;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.6);}
+
+  /* Digit reveal */
+  .digit-reveal{align-self:center;display:flex;align-items:baseline;gap:1cqw;flex-wrap:wrap;justify-content:center;}
+  .digit-reveal .dr{font-size:11cqw;font-weight:900;color:#fff;text-shadow:0 0 2cqw rgba(59,130,246,0.8);letter-spacing:-0.02em;overflow:hidden;height:12cqw;display:inline-flex;align-items:center;}
+  .digit-reveal .dr-unit{font-size:5cqw;font-weight:800;color:rgba(255,255,255,0.80);align-self:flex-end;margin-bottom:1.2cqw;}
+
+  /* Bar chart */
+  .bar-wrap{padding:2cqw 3cqw;gap:2cqw;display:flex;flex-direction:column;}
+  .bar-row{display:flex;align-items:center;gap:2.2cqw;}
+  .bar-label{font-size:3.2cqw;font-weight:700;color:var(--ink-dim);width:14cqw;flex:none;text-align:right;}
+  .bar-track{flex:1;height:4.4cqw;background:rgba(3,15,26,0.08);border-radius:999px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));}
+  .bar-val{font-size:3.2cqw;font-weight:800;color:var(--ink);width:12cqw;flex:none;}
+
+  /* Answer line */
+  .answer-line{text-align:center;color:rgba(255,255,255,0.85);font-size:4cqw;font-weight:700;flex:none;}
+
+  /* Scene-specific overrides */
+  #s1 .inner{gap:4cqw;}
+  #s2 .inner{gap:3.6cqw;}
+  #s3 .inner{gap:2.6cqw;} #s3 .row-chip{padding:2cqw 3.6cqw;}
+  #s4 .inner{gap:3cqw;}
+  #s5 .inner{gap:3.6cqw;}
+  #s6 .inner{gap:4.2cqw;} #s6 .card.tk{padding:5cqw 4.4cqw;}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div class="blob" id="b4"></div>
+  <canvas id="grain" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:0.055;z-index:9999;"></canvas>
+
+  <!-- S1: Hook A — ALERT stamp + 3 stat cards + Countdown + Digit Reveal -->
+  <section class="scene" id="s1">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>BREAKING · 30 NOV 2026</div>
+      <div class="alert-wrap">
+        <div class="alert-stamp" id="alertStamp">TATA SONS</div>
+        <div class="alert-sub" id="alertSub">Board meeting today — IPO decision</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card" data-a="up:0.7:0.5">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <div class="sv" id="ctr-val">₹18L Cr</div>
+          <div class="sl">IPO Valuation</div>
+        </div>
+        <div class="stat-card" data-a="up:0.9:0.5">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          <div class="sv" id="ctr-co">29</div>
+          <div class="sl">Group Cos</div>
+        </div>
+        <div class="stat-card" data-a="up:1.1:0.5">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div class="sv" style="color:var(--red);">0</div>
+          <div class="sl">IPOs ever</div>
+        </div>
+      </div>
+      <div class="countdown-wrap" id="cdWrap">
+        <svg viewBox="0 0 100 100" id="cdSvg">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="6"/>
+          <circle id="cdArc" cx="50" cy="50" r="44" fill="none" stroke="#f59e0b" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"
+            transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="countdown-num" id="cdNum">5</div>
+      </div>
+      <div class="digit-reveal" id="digitReveal">
+        <span class="dr-unit">₹</span>
+        <span class="dr" id="dr1">1</span>
+        <span class="dr" id="dr2">8</span>
+        <span class="dr-unit" style="font-size:7cqw;margin-bottom:1.6cqw;">LAKH</span>
+        <span class="dr" id="dr3">C</span>
+        <span class="dr" id="dr4">R</span>
+      </div>
+      <div class="answer-line" id="answerLine">Find out what this means for you →</div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- S2: Reveal — Tata Sons valuation + subsidiary bar chart -->
+  <section class="scene" id="s2">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>TATA SONS · UNLISTED</div>
+      <div class="glass card" data-a="pop:0.5:0.7">
+        <p class="lab">India's most valuable unlisted company</p>
+        <p class="val big" style="color:var(--acc);">TATA SONS</p>
+        <p class="lab">Est. IPO Valuation (Nov 2026)</p>
+        <p class="val" style="font-size:9.4cqw;" id="s2counter">₹0</p>
+      </div>
+      <div class="glass card bar-wrap" data-a="pop:1.4:0.7">
+        <p class="lab" style="margin-bottom:0.4cqw;">Key subsidiaries owned by Tata Sons</p>
+        <div class="bar-row">
+          <div class="bar-label">TCS</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-tcs" style="width:0%"></div></div>
+          <div class="bar-val">72.4%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Air India</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-ai" style="width:0%;background:linear-gradient(90deg,var(--acc2),var(--acc))"></div></div>
+          <div class="bar-val">100%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Tata Steel</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-ts" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--acc))"></div></div>
+          <div class="bar-val">33.1%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Jaguar LR</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-jlr" style="width:0%;background:linear-gradient(90deg,var(--red2),var(--red))"></div></div>
+          <div class="bar-val">100%</div>
+        </div>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- S3: Why — 3 row-chips with SVG icons -->
+  <section class="scene" id="s3">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>WHY NOW</div>
+      <h2 class="h" data-split="0.3">What forced this board meeting</h2>
+      <div class="glass row-chip" data-a="right:1.0:0.6">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/><path d="M15 15l3 3 4-4" stroke-width="2.2"/></svg>
+        </span>
+        <span class="t">RBI: mandatory listing for top-layer NBFCs over ₹500 Cr</span>
+      </div>
+      <div class="glass row-chip" data-a="right:1.45:0.6">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><text x="12" y="19" text-anchor="middle" font-size="7" font-weight="800" stroke="none" style="fill:var(--acc)">90</text></svg>
+        </span>
+        <span class="t">90-day deadline to file SEBI draft prospectus from today</span>
+      </div>
+      <div class="glass row-chip" data-a="right:1.9:0.6">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </span>
+        <span class="t">Noel Tata (66% stake) opposes listing — court challenge active</span>
+      </div>
+      <div class="glass row-chip" data-a="right:2.35:0.6">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </span>
+        <span class="t">Bombay HC declined to stop meeting — decision stands today</span>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- S4: What it means for YOU -->
+  <section class="scene" id="s4">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>WHAT THIS MEANS FOR YOU</div>
+      <div class="glass card" data-a="pop:0.6:0.6">
+        <span class="ic" style="width:8cqw;height:8cqw;background:rgba(59,130,246,0.1);">
+          <svg viewBox="0 0 24 24"><path d="M22 7l-10 7L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        </span>
+        <p class="lab">If you hold TCS or Tata stocks</p>
+        <p class="val mid">Tata Sons IPO = direct exposure to all 29 Tata companies under one listing</p>
+      </div>
+      <div class="glass card" data-a="pop:1.2:0.6">
+        <span class="ic" style="width:8cqw;height:8cqw;background:rgba(6,182,212,0.1);">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <p class="lab">If you watch India's IPO market</p>
+        <p class="val mid">₹18 lakh crore would be India's largest IPO — ever</p>
+      </div>
+      <div class="glass card" data-a="pop:1.8:0.6" style="background:rgba(255,255,255,0.65);">
+        <p class="lab" style="font-size:3.2cqw;">Educational content only. Not a recommendation to buy or sell any security.</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- S5: The Data — 2×2 stat grid -->
+  <section class="scene" id="s5">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>THE DATA</div>
+      <h2 class="h" data-split="0.3">What the board is deciding on</h2>
+      <div class="grid2">
+        <div class="glass card pillar" data-a="pop:1.0:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+          <p class="val" style="font-size:4.8cqw;color:var(--acc);">₹18 lakh Cr</p>
+          <p class="lab">Est. IPO valuation</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.3:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="f" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+          <p class="val" style="font-size:4.8cqw;color:var(--acc);">66%</p>
+          <p class="lab">Tata Trusts stake</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.6:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></span>
+          <p class="val" style="font-size:4.8cqw;color:var(--acc2);">18%</p>
+          <p class="lab">SP Group stake</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.9:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <p class="val" style="font-size:4.8cqw;color:var(--gold);">29</p>
+          <p class="lab">Tata group companies</p>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:2.6:0.55" style="padding:2.4cqw 3.2cqw;">
+        <p class="lab" style="text-align:center;font-size:3.4cqw;">Tata Sons → TCS · Air India · Jaguar LR · Tata Steel · Tata Motors · Agratas</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- S6: CTA + Follow — NO exit fade (isLast) -->
+  <section class="scene" id="s6">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.5"><i class="dot"></i>TRACK THIS</div>
+      <div class="glass card tk" data-a="pop:0.6:0.7" style="gap:3.4cqw;">
+        <div class="tick" data-a="right:1.0:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">RBI forced listing — Tata Sons has no exit</span>
+        </div>
+        <div class="tick" data-a="right:1.5:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">90-day clock to SEBI starts from today's vote</span>
+        </div>
+        <div class="tick" data-a="right:2.0:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">Could be India's biggest IPO in history</span>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:2.6:0.6" style="padding:2.8cqw 3.2cqw;background:rgba(255,255,255,0.75);">
+        <p class="lab" style="text-align:center;font-size:4cqw;font-weight:800;color:var(--ink);">Should Tata Sons go public? Comment below!</p>
+      </div>
+      <div class="follow-card" data-a="pop:3.2:0.7">
+        <div class="fh">Follow for daily market updates</div>
+        <div class="fh2">@finpulsemarkets</div>
+        <div class="fsub">Instagram · YouTube · Every morning &amp; evening</div>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+</div>
+
+<script>
+var DURS   = [7, 7, 7, 7.5, 7, 9.5];
+var OUT    = 0.4;
+var STARTS = []; (function(){ var a=0; DURS.forEach(function(d){ STARTS.push(a); a+=d; }); })();
+window.TOTAL = DURS.reduce(function(a,b){ return a+b; }, 0);
+
+var clamp = function(x,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return Math.min(b,Math.max(a,x)); };
+var E = {
+  outCubic: function(x){ return 1-Math.pow(1-x,3); },
+  outBack:  function(x){ var s=1.5,c=s+1; return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2); },
+  inCubic:  function(x){ return x*x*x; },
+  inOut:    function(x){ return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+};
+var $  = function(id){ return document.getElementById(id); };
+var NS = 'http://www.w3.org/2000/svg';
+
+// ----- split headlines into words -----
+document.querySelectorAll('.h[data-split]').forEach(function(h){
+  var base = parseFloat(h.getAttribute('data-split'));
+  var words = h.textContent.trim().split(/\s+/);
+  h.textContent = '';
+  words.forEach(function(w,i){
+    var s = document.createElement('span'); s.className='w'; s.textContent=w;
+    s._a = { k:'up', s:base+i*0.08, d:0.6 };
+    h.appendChild(s);
+    if(i<words.length-1) h.appendChild(document.createTextNode(' '));
+  });
+});
+
+// ----- gather animated elements per scene -----
+var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els = [];
+  sc.querySelectorAll('[data-a]').forEach(function(el){
+    var p = el.getAttribute('data-a').split(':');
+    el._a = { k:p[0], s:parseFloat(p[1]), d:parseFloat(p[2]) };
+    sc._els.push(el);
+  });
+  sc.querySelectorAll('.h .w').forEach(function(el){ sc._els.push(el); });
+  sc._glass = Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+});
+
+function applyAnim(el,t){
+  var a=el._a, p=clamp((t-a.s)/a.d), e=E.outCubic(p), b=E.outBack(p), o=clamp(p*2), x=0, y=0, s=1;
+  if(a.k==='pop'){ s=0.86+0.14*b; y=(1-e)*6; }
+  else if(a.k==='up'){ y=(1-e)*7; }
+  else if(a.k==='drop'){ y=-(1-e)*6; s=0.94+0.06*b; }
+  else if(a.k==='left'){ x=-(1-e)*18; }
+  else if(a.k==='right'){ x=(1-e)*18; }
+  el.style.opacity  = o;
+  el.style.transform= 'translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+// ----- background blobs (deep navy) -----
+function blob(el,color,size,x,y){
+  el.style.width=size+'cqw'; el.style.height=size+'cqw';
+  el.style.left=x+'cqw'; el.style.top=y+'cqw';
+  el.style.background='radial-gradient(closest-side,'+color+' 0%,'+color+' 38%,rgba(0,0,0,0) 100%)';
+}
+blob($('b1'),'rgba(37,99,235,0.70)', 140,-50,-50);
+blob($('b2'),'rgba(6,182,212,0.58)',  100, 55, 65);
+blob($('b3'),'rgba(99,102,241,0.62)', 120,-30,120);
+blob($('b4'),'rgba(20,184,166,0.48)',  80, 60,110);
+function orbs(T){
+  $('b1').style.transform='translate('+(9*Math.sin(T*0.45)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.38)).toFixed(2)+'cqw)';
+  $('b2').style.transform='translate('+(-10*Math.sin(T*0.36+1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.41)).toFixed(2)+'cqw)';
+  $('b3').style.transform='translate('+(10*Math.cos(T*0.33)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.4+2)).toFixed(2)+'cqw)';
+  $('b4').style.transform='translate('+(-8*Math.cos(T*0.5+1)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.47)).toFixed(2)+'cqw)';
+}
+
+// ----- Grain canvas (per-frame LCG noise for high-bitrate) -----
+var gc = $('grain'); gc.width=1080; gc.height=1920;
+var gx = gc.getContext('2d');
+var grainSeed = 1;
+function updateGrain(T){
+  var s = (T*10000+1)|0; s = s^(s<<13); s = s^(s>>17); s = s^(s<<5);
+  var id = gx.createImageData(1080,1920), d=id.data;
+  for(var i=0;i<d.length;i+=4){
+    s=(s*1664525+1013904223)|0; var v=(s>>>24);
+    d[i]=v; d[i+1]=v; d[i+2]=v; d[i+3]=255;
+  }
+  gx.putImageData(id,0,0);
+}
+
+// ----- Scene 1: Hook A -----
+function s1(t){
+  // Alert stamp snap-in (scale 1.9→1 at t=0.1-0.5)
+  var stmp = $('alertStamp');
+  var sp = clamp((t-0.1)/0.4);
+  var sb = E.outBack(sp);
+  var sc = 1.9-(0.9*sb);
+  var rot = (1-E.outCubic(sp))*-6;
+  stmp.style.transform='scale('+Math.max(0.5,sc).toFixed(3)+') rotate('+rot.toFixed(2)+'deg)';
+  stmp.style.opacity  = clamp(sp*3);
+  stmp.style.boxShadow='0 0 '+(2+4*E.outCubic(sp)).toFixed(1)+'cqw '+(0.5+1.5*E.outCubic(sp)).toFixed(1)+'cqw rgba(239,68,68,'+(0.3+0.4*E.outCubic(sp)).toFixed(2)+'),0 2cqw 6cqw rgba(0,0,0,0.4)';
+  $('alertSub').style.opacity = clamp((t-0.6)/0.4);
+
+  // Countdown circle 5→1 at t=2.8-6.0s
+  var cdT = clamp((t-2.8)/3.2);
+  var cdNum = Math.max(1, Math.ceil(5-(5*cdT)));
+  $('cdNum').textContent = cdNum;
+  var CIRC = 2*Math.PI*44; // 276.46
+  var arcOffset = CIRC * (1 - cdT);
+  $('cdArc').style.strokeDashoffset = arcOffset;
+  // Color: gold→red as countdown progresses
+  var r=Math.round(245+10*cdT), g=Math.round(158-158*cdT), b=Math.round(11-11*cdT);
+  $('cdArc').style.stroke = 'rgb('+r+','+g+','+b+')';
+  $('cdWrap').style.opacity = clamp((t-2.6)/0.4);
+  $('cdWrap').style.transform = 'scale('+E.outBack(clamp((t-2.6)/0.4)).toFixed(3)+')';
+
+  // Digit reveal at t=5.8-6.8s (slide up digit by digit)
+  var drEls = [$('dr1'),$('dr2'),$('dr3'),$('dr4')];
+  var drStarts = [5.8,6.1,6.4,6.5];
+  drEls.forEach(function(el,i){
+    var p2 = clamp((t-drStarts[i])/0.3);
+    el.style.opacity = clamp(p2*2);
+    el.style.transform = 'translateY('+(-(1-E.outBack(p2))*6).toFixed(2)+'cqw)';
+  });
+  $('digitReveal').style.opacity = clamp((t-5.6)/0.3);
+
+  // Answer line fades in at t=6.5s
+  $('answerLine').style.opacity = clamp((t-6.5)/0.4);
+
+  // Counter in first stat card (₹18L Cr format)
+  var ctr = Math.round(18*E.outCubic(clamp((t-0.8)/1.2)));
+  $('ctr-val').textContent = '₹'+ctr+'L Cr';
+  $('ctr-co').textContent  = Math.round(29*E.outCubic(clamp((t-1.0)/1.2)));
+}
+
+// ----- Scene 2: Reveal -----
+function s2(t){
+  // Counter ₹0 → ₹18 lakh Cr
+  var c = E.outCubic(clamp((t-0.4)/1.4));
+  var v = Math.round(c*18*10)/10;
+  $('s2counter').textContent = '₹'+v.toFixed(1)+' lakh Cr';
+
+  // Bar fills animate
+  var bars=[['bar-tcs',72.4,1.4,0.6],['bar-ai',100,1.8,0.6],['bar-ts',33.1,2.2,0.6],['bar-jlr',100,2.6,0.6]];
+  bars.forEach(function(b){
+    var bp = E.outCubic(clamp((t-b[2])/b[3]));
+    $(b[0]).style.width=(bp*b[1]).toFixed(1)+'%';
+  });
+}
+
+// ----- Scene 3: Why -----
+function s3(t){ /* handled by applyAnim */ }
+
+// ----- Scene 4: What it means -----
+function s4(t){ /* handled by applyAnim */ }
+
+// ----- Scene 5: Data -----
+function s5(t){ /* handled by applyAnim */ }
+
+// ----- Scene 6: CTA (isLast — no exit fade) -----
+var cks = Array.prototype.slice.call(document.querySelectorAll('.ck'));
+cks.forEach(function(c){ c.style.strokeDasharray='1'; });
+function s6(t){
+  cks.forEach(function(c,i){
+    c.style.strokeDashoffset = 1-E.outCubic(clamp((t-(1.2+i*0.5))/0.4));
+  });
+}
+
+var FX = [s1,s2,s3,s4,s5,s6];
+
+// ----- Audio engine (Web Audio API, procedural SFX) -----
+var _ac=null, _sfxFired={};
+function getAC(){ if(!_ac) _ac=new (window.AudioContext||window.webkitAudioContext)(); return _ac; }
+
+var SFX_DATA = {
+  whoosh:function(ac,t){
+    var buf=ac.createBuffer(1,ac.sampleRate*0.3,ac.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-6*i/d.length)*(0.5+0.5*Math.sin(i*0.01));
+    var s=ac.createBufferSource(); s.buffer=buf; s.connect(ac.destination); s.start(t);
+  },
+  tick:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=1800; g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.05);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.05);
+  },
+  beep:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=880; g.gain.setValueAtTime(0.25,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.1);
+  },
+  final_beep:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=1200; g.gain.setValueAtTime(0.4,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.2);
+  },
+  reveal_whoosh:function(ac,t){
+    var buf=ac.createBuffer(1,ac.sampleRate*0.25,ac.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-8*i/d.length);
+    var s=ac.createBufferSource(); s.buffer=buf; s.connect(ac.destination); s.start(t);
+  },
+  impact:function(ac,t){
+    var buf=ac.createBuffer(1,ac.sampleRate*0.15,ac.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+    var s=ac.createBufferSource(); s.buffer=buf; s.connect(ac.destination); s.start(t);
+  },
+  swoosh:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(400,t); o.frequency.exponentialRampToValueAtTime(100,t+0.15);
+    g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.15);
+  },
+  glass_pop:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=2200; g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.07);
+  },
+  ding:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=1600; g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.4);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.4);
+  },
+  pulse:function(ac,t){
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=440; g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.1);
+  }
+};
+
+var _tapped=false;
+document.addEventListener('click',function(){ _tapped=true; }, {once:true});
+var _cues = [
+  {T:0.15,k:'impact',v:1.4},
+  {T:0.5, k:'whoosh',v:1.1},
+  {T:0.9, k:'glass_pop',v:1.0},
+  {T:1.3, k:'glass_pop',v:1.0},
+  {T:2.8, k:'tick',v:1.3},
+  {T:3.4, k:'tick',v:1.3},
+  {T:4.0, k:'tick',v:1.3},
+  {T:4.6, k:'tick',v:1.3},
+  {T:5.2, k:'final_beep',v:1.5},
+  {T:5.8, k:'reveal_whoosh',v:1.2}
+];
+function cue(T,k,v){ /* fire lazily after tap */
+  if(!_tapped || _sfxFired[T+k]) return;
+  _sfxFired[T+k]=true;
+  var ac=getAC(); if(!ac) return;
+  SFX_DATA[k](ac, ac.currentTime+0.01);
+}
+function fireCues(T){
+  _cues.forEach(function(c){ if(T>=c.T) cue(c.T,c.k,c.v); });
+}
+
+// ----- Master driver -----
+window.setT = function(T){
+  orbs(T);
+  updateGrain(T);
+
+  var i=0; for(var k=0;k<STARTS.length;k++) if(T>=STARTS[k]-1e-6) i=k;
+  var t=T-STARTS[i], d=DURS[i];
+  var isLast = (i===scenes.length-1);
+
+  scenes.forEach(function(sc,k){ sc.classList.toggle('on', k===i); });
+  var sc=scenes[i];
+  sc._els.forEach(function(el){ applyAnim(el,t); });
+  FX[i](t);
+
+  sc._glass.forEach(function(g,gi){
+    var q=((t*0.45+gi*0.27)%1);
+    g.style.setProperty('--sw',(q<0.45?(-130+260*(q/0.45)):160).toFixed(1)+'%');
+  });
+
+  // Exit fade — skip on last scene
+  var inner=sc.querySelector('.inner');
+  if(!isLast){
+    var o=clamp((t-(d-OUT))/OUT);
+    inner.style.opacity=1-E.inCubic(o);
+    inner.style.transform='translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+  } else {
+    inner.style.opacity='1';
+    inner.style.transform='none';
+  }
+
+  // Tag pill float
+  var pill=sc.querySelector('.tag-pill');
+  if(pill){ pill.style.transform=pill.style.transform+' translateY('+(Math.sin(T*2)*0.5).toFixed(3)+'cqw)'; }
+
+  fireCues(t);
+};
+
+setT(0.5);  // init at 0.5s so thumbnail shows content
+</script>
+</body>
+</html>
