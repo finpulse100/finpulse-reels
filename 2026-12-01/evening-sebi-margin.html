@@ -1,0 +1,567 @@
+<!doctype html>
+<!--
+  FIN PULSE · Evening Reel · 2026-12-01
+  Story: SEBI New Commodity Margin Rules (6%/8%/10%) — effective Dec 1, 2026
+  Hook B (Evening) — Triple blur reveal of tier percentages
+  Palette: Crimson dark #1a0005
+  Music: atlasaudio-soft-corporate-613334.mp3
+  DURS: [7, 7, 7, 7.5, 7, 9.5] = 45s
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>SEBI Margin Rules Dec 1</title>
+<style>
+  :root {
+    --bg: #1a0005;
+    --ink: #1a0010;
+    --ink-dim: rgba(26,0,16,0.78);
+    --chip-bg: #3d0015;
+    --chip-ink: #ffd6e8;
+    --red: #ef4444;
+    --red2: #f59e0b;
+    --gold: #f59e0b;
+    --font: 'Inter','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;}
+  .frame{position:relative;width:1080px;height:1920px;container-type:inline-size;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);font-variant-numeric:tabular-nums;}
+  .blob{position:absolute;border-radius:50%;will-change:transform;}
+  .scene{position:absolute;inset:0;display:none;}
+  .scene.on{display:block;}
+  .inner{position:absolute;inset:0;padding:17cqw 11cqw 30cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw;min-width:0;}
+  .safe{display:none;position:absolute;inset:17cqw 11cqw 30cqw 6cqw;border:2px dashed rgba(255,255,255,0.8);z-index:9;pointer-events:none;}
+  body.dbg .safe{display:block;}
+
+  /* handle */
+  .handle{position:absolute;bottom:3cqw;right:0;padding-right:11cqw;font-family:var(--font);font-size:3.2cqw;font-weight:800;color:rgba(255,255,255,0.88);letter-spacing:0.01em;text-shadow:0 0 10px rgba(0,0,0,0.6);z-index:50;pointer-events:none;}
+
+  /* tag-pill */
+  .tag-pill{position:relative;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:2.6cqw;padding:2.4cqw 6.4cqw;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,255,255,0.52));backdrop-filter:blur(40px) saturate(100%);-webkit-backdrop-filter:blur(40px) saturate(100%);border:1.5px solid rgba(255,255,255,0.9);box-shadow:0 2cqw 6cqw rgba(0,0,0,0.5),inset 0 0.5cqw 1cqw rgba(255,255,255,0.95),inset 0 -0.7cqw 1.4cqw rgba(26,0,16,0.14);color:var(--ink);font-size:4.6cqw;font-weight:800;line-height:1.2;white-space:nowrap;flex:none;}
+  .tag-pill::before{content:"";position:absolute;inset:1cqw;border-radius:999px;border:1px solid rgba(255,255,255,0.75);pointer-events:none;}
+  .dot{position:relative;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--red);}
+  .dot.gold{background:var(--gold);}
+
+  .h{margin:0;text-align:center;color:#fff;font-size:8.8cqw;font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-wrap:balance;flex:none;text-shadow:0 0.6cqw 2.4cqw rgba(0,0,0,0.5);}
+  .h .w{display:inline-block;}
+
+  /* Glass */
+  .frame .glass{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);border:3px solid rgba(255,255,255,0.95);border-radius:4cqw;box-shadow:0 2cqw 7cqw rgba(0,0,0,0.5);}
+  .frame .glass.dim{background:rgba(255,255,255,0.4);}
+  .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.5) 50%,transparent 62%);transform:translateX(var(--sw,-130%));}
+
+  .card{padding:4.2cqw;display:flex;flex-direction:column;gap:2.4cqw;min-width:0;flex:none;}
+  .lab{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim);}
+  .val{margin:0;font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);}
+  .big{font-size:7.4cqw;}
+  .mid{font-size:5.6cqw;}
+  .sub{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim);}
+  .svg{width:100%;height:auto;display:block;flex:none;}
+  .svg text{font-family:var(--font);font-weight:700;fill:var(--ink-dim);}
+  .ax{stroke:rgba(26,0,16,0.3);stroke-width:0.5;fill:none;}
+
+  .ic{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;}
+  .ic svg{width:56%;height:56%;stroke:var(--chip-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .ic svg .f{fill:var(--chip-ink);stroke:none;}
+
+  .row-chip{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.6cqw;flex:none;}
+  .row-chip .ic{width:8.6cqw;height:8.6cqw;}
+  .row-chip span.t{font-size:4.3cqw;font-weight:800;line-height:1.15;color:var(--ink);}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;flex:none;}
+  .pillar{padding:3cqw 3.4cqw;align-items:flex-start;gap:2cqw;}
+  .pillar .val{font-size:5.4cqw;}
+  .pillar .ic{width:8.6cqw;height:8.6cqw;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6cqw;flex:none;}
+  .tier-card{padding:3.6cqw 2.8cqw;display:flex;flex-direction:column;align-items:center;gap:1.8cqw;text-align:center;}
+  .tier-pct{font-size:9.4cqw;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--ink);}
+  .tier-pct.blur-anim{transition:filter 0.4s ease,opacity 0.4s ease;}
+  .tier-label{font-size:3.4cqw;font-weight:800;color:var(--ink-dim);line-height:1.2;text-align:center;}
+
+  .tick{display:flex;align-items:center;gap:3cqw;}
+  .tick span.t{font-size:4.4cqw;font-weight:800;line-height:1.15;color:var(--ink);}
+  .tick .ic{width:8cqw;height:8cqw;}
+
+  .disc{font-size:3.2cqw;font-weight:700;color:rgba(26,0,16,0.55);text-align:center;line-height:1.3;flex:none;}
+
+  /* Alert stamp */
+  .stamp{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:3cqw;padding:3cqw 7cqw;border-radius:2cqw;background:var(--red);box-shadow:0 0 4cqw rgba(239,68,68,0.9);font-size:6.6cqw;font-weight:900;color:#fff;letter-spacing:0.08em;line-height:1;flex:none;transform-origin:center;}
+
+  /* Follow card */
+  .follow-card{background:rgba(26,0,16,0.88);border:3px solid rgba(239,68,68,0.6);border-radius:4cqw;padding:4.4cqw;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;flex:none;}
+  .follow-card .fh{color:#fff;font-size:5.4cqw;font-weight:800;line-height:1.2;text-align:center;}
+  .follow-card .fh2{color:rgba(255,255,255,0.7);font-size:3.6cqw;font-weight:700;text-align:center;line-height:1.3;}
+  .follow-card .fhandle{color:var(--gold);font-size:5.2cqw;font-weight:900;letter-spacing:0.01em;}
+
+  /* per-scene spacing */
+  #s1 .inner{gap:4.8cqw;}
+  #s2 .inner{gap:3.6cqw;}
+  #s3 .inner{gap:2.8cqw;}#s3 .row-chip{padding:2cqw 3.6cqw;}
+  #s4 .inner{gap:3.2cqw;}
+  #s5 .inner{gap:4.4cqw;}
+  #s6 .inner{gap:4.6cqw;}#s6 .card.tk{padding:4.6cqw 4.2cqw;}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div class="blob" id="b4"></div>
+
+  <!-- Global handle (shown on all scenes) -->
+  <div class="handle" id="ghandle">@finpulsemarkets</div>
+
+  <!-- S1 · Hook B — Triple blur reveal -->
+  <section class="scene" id="s1">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>NEW RULE — DEC 1</div>
+    <h2 class="h" data-split="0.35">SEBI changed how much cash you need to trade. Starting today.</h2>
+
+    <!-- Stamp snaps in -->
+    <div class="stamp" id="s1stamp" data-a="pop:0.9:0.5">SEBI ALERT</div>
+
+    <!-- 3 blur cards that reveal -->
+    <div class="grid3" id="s1grid">
+      <div class="glass tier-card" data-a="pop:1.3:0.6">
+        <div class="tier-pct blur-anim" id="pct1" style="filter:blur(18px);opacity:0.35">6%</div>
+        <div class="tier-label">LOW<br>VOLATILITY</div>
+        <div class="lab" style="font-size:3.0cqw">2-day MPOR</div>
+      </div>
+      <div class="glass tier-card" data-a="pop:1.5:0.6">
+        <div class="tier-pct blur-anim" id="pct2" style="filter:blur(18px);opacity:0.35">8%</div>
+        <div class="tier-label">MEDIUM<br>VOLATILITY</div>
+        <div class="lab" style="font-size:3.0cqw">2-day MPOR</div>
+      </div>
+      <div class="glass tier-card" data-a="pop:1.7:0.6">
+        <div class="tier-pct blur-anim" id="pct3" style="filter:blur(18px);opacity:0.35">10%</div>
+        <div class="tier-label">HIGH<br>VOLATILITY</div>
+        <div class="lab" style="font-size:3.0cqw">3-day MPOR</div>
+      </div>
+    </div>
+
+    <div class="glass card" id="s1sub" data-a="pop:3.6:0.5" style="padding:3cqw 4cqw;text-align:center;">
+      <p class="lab" style="text-align:center;font-size:3.8cqw;color:var(--ink)">Min. margin for <strong>commodity derivatives</strong> on MCX &amp; NCDEX</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- S2 · Reveal — Bar chart + SEBI label -->
+  <section class="scene" id="s2">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot gold"></i>MCX · NCDEX · ALL COMMODITIES</div>
+    <div class="glass card" data-a="pop:0.5:0.6" style="gap:2cqw;padding:3.4cqw 4cqw;">
+      <p class="lab">Issued by · SEBI Circular, 17 Nov 2026</p>
+      <p class="val mid" id="s2counter">0%</p>
+      <p class="sub">Max initial margin required (high vol tier)</p>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="glass card" data-a="pop:0.9:0.7" style="padding:3.4cqw;">
+      <svg class="svg" viewBox="0 0 100 56" id="barchart">
+        <!-- Axes -->
+        <line class="ax" x1="12" y1="2" x2="12" y2="46"/>
+        <line class="ax" x1="12" y1="46" x2="98" y2="46"/>
+        <!-- Gridlines -->
+        <line class="ax" x1="12" y1="31" x2="98" y2="31" stroke-dasharray="1.5 1.5" stroke-opacity="0.5"/>
+        <line class="ax" x1="12" y1="16" x2="98" y2="16" stroke-dasharray="1.5 1.5" stroke-opacity="0.5"/>
+        <!-- Y labels -->
+        <text x="10" y="49" font-size="3.8" text-anchor="end" fill="#888">0%</text>
+        <text x="10" y="34" font-size="3.8" text-anchor="end" fill="#888">5%</text>
+        <text x="10" y="19" font-size="3.8" text-anchor="end" fill="#888">10%</text>
+        <!-- Bars: 6%, 8%, 10% → heights proportional (max=10% = 30px) -->
+        <!-- Bar 1: 6% = 18px height from baseline y=46 -->
+        <rect id="bar1" x="20" y="46" width="18" height="0" rx="1.5" fill="rgba(245,158,11,0.75)"/>
+        <text id="bl1" x="29" y="46" font-size="4.2" text-anchor="middle" fill="var(--ink)" font-weight="800" opacity="0">6%</text>
+        <!-- Bar 2: 8% = 24px -->
+        <rect id="bar2" x="45" y="46" width="18" height="0" rx="1.5" fill="rgba(239,68,68,0.70)"/>
+        <text id="bl2" x="54" y="46" font-size="4.2" text-anchor="middle" fill="var(--ink)" font-weight="800" opacity="0">8%</text>
+        <!-- Bar 3: 10% = 30px -->
+        <rect id="bar3" x="70" y="46" width="18" height="0" rx="1.5" fill="rgba(239,68,68,0.90)"/>
+        <text id="bl3" x="79" y="46" font-size="4.2" text-anchor="middle" fill="var(--ink)" font-weight="800" opacity="0">10%</text>
+        <!-- X labels -->
+        <text x="29" y="52" font-size="3.4" text-anchor="middle" fill="#888">Low</text>
+        <text x="54" y="52" font-size="3.4" text-anchor="middle" fill="#888">Medium</text>
+        <text x="79" y="52" font-size="3.4" text-anchor="middle" fill="#888">High</text>
+      </svg>
+    </div>
+
+    <div class="glass card" data-a="pop:3.5:0.5" style="padding:2.8cqw 3.6cqw;flex-direction:row;align-items:center;gap:3cqw;">
+      <span class="ic"><svg viewBox="0 0 24 24"><path class="f" d="M12 2a9 9 0 100 18A9 9 0 0012 2zm0 2a7 7 0 110 14A7 7 0 0112 4zm-1 3v5l4 2.5-1 1.73-5-3V7h2z"/></svg></span>
+      <div><p class="lab">Valid from</p><p class="val" style="font-size:4.4cqw">Dec 1, 2026 — Nov 16, 2027</p></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- S3 · Why — 3 row-chips -->
+  <section class="scene" id="s3">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot gold"></i>WHY THIS CHANGE?</div>
+    <h2 class="h" data-split="0.35">SEBI standardised commodity risk — 3 reasons</h2>
+    <div class="glass row-chip" data-a="right:1.0:0.6">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="t">Uniform minimum margin across all commodities — agri &amp; non-agri</span>
+    </div>
+    <div class="glass row-chip" data-a="right:1.5:0.6">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+      <span class="t">Better risk protection for traders — 2 to 3-day Margin Period of Risk</span>
+    </div>
+    <div class="glass row-chip" data-a="right:2.0:0.6">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></span>
+      <span class="t">Applies to all clearing corporations — brokers may require even more</span>
+    </div>
+    <div class="glass card" data-a="pop:3.0:0.5" style="padding:3cqw 4cqw;flex-direction:row;align-items:center;gap:3cqw;">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+      <div><p class="lab">SEBI Circular Ref.</p><p class="val" style="font-size:3.8cqw">HO/47/16/14(3)2026-MRD-POD1</p></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- S4 · Impact by investor type -->
+  <section class="scene" id="s4">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>WHAT THIS MEANS FOR YOU</div>
+    <div class="glass card" data-a="pop:0.5:0.6" style="padding:3.4cqw 4cqw;gap:2cqw;">
+      <div style="display:flex;align-items:center;gap:3cqw;">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg></span>
+        <div><p class="lab">MCX / NCDEX futures trader</p><p class="val mid">Need ₹6K–₹10K more</p></div>
+      </div>
+      <p class="sub">Per ₹1 lakh in commodity derivative positions — upfront, before you trade</p>
+    </div>
+    <div class="glass card" data-a="pop:1.4:0.6" style="padding:3.4cqw 4cqw;gap:2cqw;border:3px solid rgba(34,197,94,0.6);">
+      <div style="display:flex;align-items:center;gap:3cqw;">
+        <span class="ic" style="background:#14532d;"><svg viewBox="0 0 24 24"><path class="f" d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+        <div><p class="lab">Gold ETF / Mutual Fund / SIP</p><p class="val mid" style="color:#15803d">Zero change</p></div>
+      </div>
+      <p class="sub">These are NOT commodity derivatives — SEBI rule does not apply</p>
+    </div>
+    <div class="glass card" data-a="pop:2.4:0.6" style="padding:3.4cqw 4cqw;gap:2cqw;">
+      <div style="display:flex;align-items:center;gap:3cqw;">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <div><p class="lab">Your broker may set higher limits</p><p class="val mid">6–10% is the floor</p></div>
+      </div>
+      <p class="sub">Individual exchanges and clearing corps can require additional margin</p>
+    </div>
+    <p class="disc" data-a="pop:3.6:0.5">Educational content only. Verify margins with your broker.</p>
+  </div>
+  </section>
+
+  <!-- S5 · Data grid cheat sheet -->
+  <section class="scene" id="s5">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot gold"></i>QUICK SUMMARY — DEC 1, 2026</div>
+    <h2 class="h" data-split="0.35">The 3 tiers at a glance</h2>
+    <div class="grid2">
+      <div class="glass card pillar" data-a="pop:0.9:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+        <p class="lab">Low Volatility</p>
+        <p class="val" style="font-size:7.4cqw;color:#ca8a04">6%</p>
+        <p class="sub">2-day MPOR</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.15:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+        <p class="lab">Medium Volatility</p>
+        <p class="val" style="font-size:7.4cqw;color:#ea580c">8%</p>
+        <p class="sub">2-day MPOR</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.4:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <p class="lab">High Volatility</p>
+        <p class="val" style="font-size:7.4cqw;color:#ef4444">10%</p>
+        <p class="sub">3-day MPOR</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.65:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <p class="lab">Live since</p>
+        <p class="val" style="font-size:5cqw">Dec 1</p>
+        <p class="sub">2026</p>
+      </div>
+    </div>
+    <div class="glass card" data-a="pop:2.6:0.5" style="padding:3cqw 4cqw;text-align:center;">
+      <p class="lab" style="text-align:center;font-size:4cqw">Example: ₹1 lakh position → <strong>₹6,000 to ₹10,000</strong> margin required</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- S6 · CTA + Follow -->
+  <section class="scene" id="s6">
+  <div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot gold"></i>KEY TAKEAWAY</div>
+    <div class="glass card tk" data-a="pop:0.9:0.7" style="gap:3.4cqw;padding:4.4cqw;">
+      <div class="tick" data-a="right:1.2:0.5">
+        <span class="ic"><svg viewBox="0 0 24 24"><path class="ck6" pathLength="1" d="M5 12.5l5 5 9-10"/></svg></span>
+        <span class="t">MCX/NCDEX traders: check updated margins with your broker</span>
+      </div>
+      <div class="tick" data-a="right:1.65:0.5">
+        <span class="ic" style="background:#14532d;"><svg viewBox="0 0 24 24"><path class="ck6" pathLength="1" d="M5 12.5l5 5 9-10"/></svg></span>
+        <span class="t">Gold ETF and SIP investors: not affected by this change</span>
+      </div>
+      <div class="tick" data-a="right:2.1:0.5">
+        <span class="ic"><svg viewBox="0 0 24 24"><path class="ck6" pathLength="1" d="M5 12.5l5 5 9-10"/></svg></span>
+        <span class="t">New minimum margin: 6% · 8% · 10% by risk level</span>
+      </div>
+    </div>
+    <div class="glass card" data-a="pop:3.0:0.5" style="padding:3cqw 4cqw;text-align:center;">
+      <p class="lab" style="text-align:center;font-size:4.2cqw;line-height:1.5">MCX trader or Gold ETF investor? Tell us in the comments</p>
+    </div>
+    <div class="follow-card" data-a="pop:3.6:0.5">
+      <p class="fh">Follow for daily market updates</p>
+      <p class="fhandle">@finpulsemarkets</p>
+      <p class="fh2">Share this if you trade commodities</p>
+    </div>
+  </div>
+  </section>
+
+  <div class="safe"></div>
+</div>
+
+<script>
+  /* ── TIMING ─────────────────────────────────────────── */
+  var DURS   = [7, 7, 7, 7.5, 7, 9.5];
+  var OUT    = 0.4;
+  var STARTS = []; (function(){ var a=0; DURS.forEach(function(d){ STARTS.push(a); a+=d; }); })();
+  window.TOTAL = DURS.reduce(function(a,b){ return a+b; }, 0);
+  window.COVER_T = 0.5;
+
+  /* ── EASING ──────────────────────────────────────────── */
+  var clamp = function(x,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return Math.min(b,Math.max(a,x)); };
+  var E = {
+    outCubic: function(x){ return 1-Math.pow(1-x,3); },
+    outBack:  function(x){ var s=1.5,c=s+1; return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2); },
+    inCubic:  function(x){ return x*x*x; },
+    inOut:    function(x){ return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+  };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ── SPLIT HEADLINES ─────────────────────────────────── */
+  document.querySelectorAll('.h[data-split]').forEach(function(h){
+    var base = parseFloat(h.getAttribute('data-split'));
+    var words = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    words.forEach(function(w,i){
+      var s = document.createElement('span'); s.className='w'; s.textContent=w;
+      s._a = { k:'up', s:base+i*0.08, d:0.6 };
+      h.appendChild(s);
+      if(i < words.length-1) h.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* ── GATHER ANIMATED ELEMENTS ────────────────────────── */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  scenes.forEach(function(sc){
+    sc._els = [];
+    sc.querySelectorAll('[data-a]').forEach(function(el){
+      var p = el.getAttribute('data-a').split(':');
+      el._a = { k:p[0], s:parseFloat(p[1]), d:parseFloat(p[2]) };
+      sc._els.push(el);
+    });
+    sc.querySelectorAll('.h .w').forEach(function(el){ sc._els.push(el); });
+    sc._glass = Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+  });
+
+  function applyAnim(el,t){
+    var a=el._a, p=clamp((t-a.s)/a.d), e=E.outCubic(p), b=E.outBack(p), o=clamp(p*2), x=0, y=0, s=1;
+    if(a.k==='pop'){  s=0.86+0.14*b; y=(1-e)*6; }
+    else if(a.k==='up'){ y=(1-e)*7; }
+    else if(a.k==='drop'){ y=-(1-e)*6; s=0.94+0.06*b; }
+    else if(a.k==='left'){ x=-(1-e)*18; }
+    else if(a.k==='right'){ x=(1-e)*18; }
+    el.style.opacity = o;
+    el.style.transform = 'translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+  }
+
+  /* ── BACKGROUND BLOBS ────────────────────────────────── */
+  function blob(el,color,size,x,y){
+    el.style.width=size+'cqw'; el.style.height=size+'cqw';
+    el.style.left=x+'cqw'; el.style.top=y+'cqw';
+    el.style.background='radial-gradient(closest-side,'+color+' 0%,'+color+' 38%,rgba(0,0,0,0) 100%)';
+  }
+  blob($('b1'),'rgba(220,38,38,0.70)',140,-45,-30);
+  blob($('b2'),'rgba(245,158,11,0.68)',100,55,55);
+  blob($('b3'),'rgba(217,70,239,0.45)',115,-20,110);
+  blob($('b4'),'rgba(249,115,22,0.52)',80,55,100);
+  function orbs(T){
+    $('b1').style.transform='translate('+(9*Math.sin(T*0.44)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.37)).toFixed(2)+'cqw)';
+    $('b2').style.transform='translate('+(-10*Math.sin(T*0.35+1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.40)).toFixed(2)+'cqw)';
+    $('b3').style.transform='translate('+(10*Math.cos(T*0.32)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.39+2)).toFixed(2)+'cqw)';
+    $('b4').style.transform='translate('+(-8*Math.cos(T*0.49+1)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.46)).toFixed(2)+'cqw)';
+  }
+
+  /* ── AUDIO ENGINE ────────────────────────────────────── */
+  var AC = null;
+  var CUED = {};
+  document.addEventListener('click', function initAC(){
+    if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+    document.removeEventListener('click', initAC);
+  }, {once:true});
+
+  function playSfx(name, vol){
+    if(!AC) return;
+    vol = vol||1;
+    var osc = AC.createOscillator();
+    var gain = AC.createGain();
+    osc.connect(gain); gain.connect(AC.destination);
+    var cfg = {
+      whoosh:       {f:380,  f2:180,  d:0.30, t:'triangle'},
+      tick:         {f:1200, f2:800,  d:0.04, t:'sine'},
+      beep:         {f:800,  f2:600,  d:0.10, t:'sine'},
+      final_beep:   {f:1000, f2:1200, d:0.18, t:'sine'},
+      reveal_whoosh:{f:280,  f2:140,  d:0.40, t:'triangle'},
+      impact:       {f:140,  f2:60,   d:0.12, t:'triangle'},
+      swoosh:       {f:500,  f2:250,  d:0.25, t:'triangle'},
+      glass_pop:    {f:1600, f2:1800, d:0.07, t:'sine'},
+      ding:         {f:1800, f2:1600, d:0.14, t:'sine'},
+      pulse:        {f:600,  f2:500,  d:0.12, t:'triangle'}
+    };
+    var c = cfg[name]||cfg.beep;
+    osc.type = c.t;
+    osc.frequency.setValueAtTime(c.f, AC.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(c.f2, AC.currentTime+c.d);
+    gain.gain.setValueAtTime(vol*0.28, AC.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+c.d);
+    osc.start(AC.currentTime);
+    osc.stop(AC.currentTime+c.d+0.01);
+  }
+
+  function cue(T, name, vol){
+    var key = T.toFixed(3)+name;
+    if(!CUED[key]){ CUED[key]=true; playSfx(name,vol); }
+  }
+
+  /* ── SCENE 1 ─────────────────────────────────────────── */
+  var s1revealed = false;
+  function s1(t){
+    // Stamp pulse
+    var sp = E.outBack(clamp((t-0.9)/0.5));
+    // Blur reveal at t=3.0
+    var rev = clamp((t-3.0)/0.4);
+    var blurVal = 18*(1-E.outCubic(rev));
+    var opVal   = 0.35 + 0.65*E.outCubic(rev);
+    ['pct1','pct2','pct3'].forEach(function(id){
+      var el = $(id);
+      el.style.filter  = 'blur('+blurVal.toFixed(1)+'px)';
+      el.style.opacity = opVal.toFixed(3);
+    });
+    if(t>=3.0 && !s1revealed){
+      s1revealed = true;
+      cue(t,'reveal_whoosh',1.0);
+      cue(t+0.08,'impact',0.8);
+    }
+  }
+
+  /* ── SCENE 2 ─────────────────────────────────────────── */
+  function s2(t){
+    // Counter 0% → 10%
+    var pct = Math.round(10*E.outCubic(clamp((t-0.5)/2.0)));
+    $('s2counter').textContent = pct+'%';
+    // Bar heights: 6%→18, 8%→24, 10%→30 (baseline y=46)
+    var prog1 = E.outBack(clamp((t-1.2)/1.0));
+    var prog2 = E.outBack(clamp((t-1.5)/1.0));
+    var prog3 = E.outBack(clamp((t-1.8)/1.0));
+    var h1=18*prog1, h2=24*prog2, h3=30*prog3;
+    $('bar1').setAttribute('y',  (46-h1).toFixed(2)); $('bar1').setAttribute('height', h1.toFixed(2));
+    $('bar2').setAttribute('y',  (46-h2).toFixed(2)); $('bar2').setAttribute('height', h2.toFixed(2));
+    $('bar3').setAttribute('y',  (46-h3).toFixed(2)); $('bar3').setAttribute('height', h3.toFixed(2));
+    // Bar labels
+    var showLabels = clamp((t-2.8)/0.4);
+    $('bl1').setAttribute('y', (46-h1-1.5).toFixed(2)); $('bl1').setAttribute('opacity', showLabels.toFixed(3));
+    $('bl2').setAttribute('y', (46-h2-1.5).toFixed(2)); $('bl2').setAttribute('opacity', showLabels.toFixed(3));
+    $('bl3').setAttribute('y', (46-h3-1.5).toFixed(2)); $('bl3').setAttribute('opacity', showLabels.toFixed(3));
+    if(t>1.2) cue(1.2,'whoosh',0.8);
+    if(t>1.5) cue(1.5,'whoosh',0.7);
+    if(t>1.8) cue(1.8,'swoosh',0.9);
+  }
+
+  /* ── SCENE 3 (no custom JS needed beyond applyAnim) ─── */
+  function s3(t){
+    if(t>1.0) cue(1.0,'glass_pop',0.9);
+    if(t>1.5) cue(1.5,'glass_pop',0.9);
+    if(t>2.0) cue(2.0,'glass_pop',0.9);
+  }
+
+  /* ── SCENE 4 ─────────────────────────────────────────── */
+  function s4(t){
+    if(t>0.5) cue(0.5,'ding',1.0);
+    if(t>1.4) cue(1.4,'ding',0.8);
+    if(t>2.4) cue(2.4,'tick',0.9);
+  }
+
+  /* ── SCENE 5 ─────────────────────────────────────────── */
+  function s5(t){
+    if(t>0.9) cue(0.9,'whoosh',0.7);
+    if(t>1.15) cue(1.15,'whoosh',0.7);
+    if(t>1.4) cue(1.4,'whoosh',0.7);
+    if(t>1.65) cue(1.65,'whoosh',0.7);
+  }
+
+  /* ── SCENE 6 ─────────────────────────────────────────── */
+  var cks6 = Array.prototype.slice.call(document.querySelectorAll('.ck6'));
+  cks6.forEach(function(c){ c.style.strokeDasharray='1'; c.style.stroke=c.closest('.ic[style*="14532d"]') ? '#22c55e' : '#1a0010'; });
+  function s6(t){
+    cks6.forEach(function(c,i){
+      c.style.strokeDashoffset = 1-E.outCubic(clamp((t-(1.45+i*0.45))/0.35));
+    });
+    if(t>1.2) cue(1.2,'ding',1.0);
+    if(t>1.65) cue(1.65,'ding',1.0);
+    if(t>2.1) cue(2.1,'final_beep',1.0);
+  }
+
+  var FX = [s1, s2, s3, s4, s5, s6];
+
+  /* ── GRAIN CANVAS ────────────────────────────────────── */
+  var gc = document.createElement('canvas');
+  gc.width=1080; gc.height=1920;
+  gc.style.cssText='position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:200;opacity:0.055;';
+  $('frame').appendChild(gc);
+  var gctx = gc.getContext('2d');
+  var lcg = 42;
+  function grain(){
+    lcg = (lcg*1664525+1013904223)&0xFFFFFFFF;
+    var id = gctx.createImageData(1080,1920), d = id.data;
+    for(var i=0;i<d.length;i+=4){
+      lcg=(lcg*1664525+1013904223)&0xFFFFFFFF;
+      var v=(lcg>>8)&0xFF; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255;
+    }
+    gctx.putImageData(id,0,0);
+  }
+
+  /* ── MASTER DRIVER ───────────────────────────────────── */
+  window.setT = function(T){
+    orbs(T);
+    grain();
+    var i=0;
+    for(var k=0;k<STARTS.length;k++) if(T>=STARTS[k]-1e-6) i=k;
+    var t=T-STARTS[i], d=DURS[i];
+    var isLast = (i===DURS.length-1);
+    scenes.forEach(function(sc,k){ sc.classList.toggle('on', k===i); });
+    var sc=scenes[i];
+    sc._els.forEach(function(el){ applyAnim(el,t); });
+    FX[i](t);
+    sc._glass.forEach(function(g,gi){
+      var q=((t*0.45+gi*0.27)%1);
+      g.style.setProperty('--sw', (q<0.45 ? (-130+260*(q/0.45)) : 160).toFixed(1)+'%');
+    });
+    // Exit fade — skip on last scene
+    if(!isLast){
+      var o=clamp((t-(d-OUT))/OUT);
+      var inner=sc.querySelector('.inner');
+      inner.style.opacity = 1-E.inCubic(o);
+      inner.style.transform = 'translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+    } else {
+      var inner=sc.querySelector('.inner');
+      inner.style.opacity = '1';
+      inner.style.transform = '';
+    }
+    // Tag-pill float
+    var pill=sc.querySelector('.tag-pill');
+    if(pill){ pill.style.transform=(pill.style.transform||'').replace(/ translateY\([^)]*\)/,'')+' translateY('+(Math.sin(T*2)*0.5).toFixed(3)+'cqw)'; }
+  };
+
+  // Reset s1revealed on each call to s1
+  scenes[0].addEventListener && null;
+
+  setT(0.5);
+</script>
+</body>
+</html>
