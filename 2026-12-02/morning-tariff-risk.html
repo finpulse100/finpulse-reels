@@ -1,0 +1,514 @@
+<!doctype html>
+<!--
+  FIN PULSE · 2026-12-02 Morning · US Tariff Risk on India $104B Exports
+  Palette: Slate #080810 · Blobs violet/blue/indigo/gold
+  DURS [7, 7, 7, 7.5, 7, 9.5] = 45.0s · Hook A morning
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fin Pulse · US Tariff Risk · 2026-12-02</title>
+<style>
+:root {
+  --bg: #080810;
+  --red: #6366f1;
+  --red2: #818cf8;
+  --ink: #0f172a;
+  --ink-dim: rgba(15,23,42,0.76);
+  --font: 'Inter','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;}
+.frame{position:relative;width:1080px;height:1920px;container-type:inline-size;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);font-variant-numeric:tabular-nums;}
+canvas#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:0.055;pointer-events:none;z-index:100;}
+.blob{position:absolute;border-radius:50%;will-change:transform;}
+.scene{position:absolute;inset:0;display:none;}
+.scene.on{display:block;}
+.inner{position:absolute;inset:0;padding:17cqw 11cqw 30cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw;min-width:0;}
+.handle{position:absolute;bottom:5.8cqw;right:5.5cqw;z-index:50;font-size:3.3cqw;font-weight:800;color:rgba(255,255,255,0.68);letter-spacing:0.01em;}
+
+/* Tag pill */
+.tag-pill{position:relative;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:2.6cqw;padding:2.4cqw 6.4cqw;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,0.80),rgba(255,255,255,0.50));backdrop-filter:blur(40px) saturate(100%);-webkit-backdrop-filter:blur(40px) saturate(100%);border:1.5px solid rgba(255,255,255,0.90);box-shadow:0 2cqw 6cqw rgba(0,0,0,0.45),inset 0 0.5cqw 1cqw rgba(255,255,255,0.95),inset 0 -0.7cqw 1.4cqw rgba(15,23,42,0.14);color:var(--ink);font-size:4.6cqw;font-weight:800;line-height:1.2;white-space:nowrap;flex:none;}
+.tag-pill::before{content:"";position:absolute;inset:1cqw;border-radius:999px;border:1px solid rgba(255,255,255,0.75);pointer-events:none;}
+.dot{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--red);flex:none;}
+
+/* Headlines */
+.h{margin:0;text-align:center;color:#fff;font-size:8.8cqw;font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-wrap:balance;flex:none;text-shadow:0 0.6cqw 2.4cqw rgba(0,0,0,0.5);}
+.h .w{display:inline-block;}
+
+/* Glass */
+.frame .glass{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);border:3px solid rgba(255,255,255,0.95);border-radius:4cqw;box-shadow:0 2cqw 7cqw rgba(0,0,0,0.5);}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.5) 50%,transparent 62%);transform:translateX(var(--sw,-130%));}
+
+/* Cards */
+.card{padding:4.2cqw;display:flex;flex-direction:column;gap:2.4cqw;min-width:0;flex:none;}
+.lab{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim);}
+.val{margin:0;font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);}
+.big{font-size:7.4cqw;}
+.mid{font-size:5.6cqw;}
+
+/* Icons */
+.ic{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:rgba(99,102,241,0.14);display:grid;place-items:center;}
+.ic svg{width:56%;height:56%;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ic svg .f{fill:var(--red);stroke:none;}
+.ic svg .fs{fill:var(--red);stroke:var(--red);stroke-width:0;}
+
+/* Row chips */
+.row-chip{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.6cqw;flex:none;}
+.row-chip .ic{width:8.6cqw;height:8.6cqw;}
+.row-chip span.t{font-size:4.3cqw;font-weight:800;line-height:1.2;color:var(--ink);}
+
+/* Grid */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;flex:none;}
+.pillar{padding:3cqw 3.4cqw;align-items:flex-start;gap:2cqw;}
+.pillar .val{font-size:5.4cqw;}
+.pillar .ic{width:8.6cqw;height:8.6cqw;}
+
+/* Ticks */
+.tick{display:flex;align-items:center;gap:3cqw;}
+.tick span.t{font-size:4.4cqw;font-weight:800;line-height:1.15;color:var(--ink);}
+.tick .ic{width:8cqw;height:8cqw;}
+
+/* Scene spacing */
+#s1 .inner{gap:5.5cqw;}
+#s1 .h{font-size:9.4cqw;}
+#s2 .inner{gap:4.2cqw;}
+#s3 .inner{gap:3cqw;}
+#s3 .row-chip{padding:2cqw 3.6cqw;}
+#s5 .inner{gap:5cqw;}
+#s6 .inner{gap:5.6cqw;}
+#s6 .card.tk{padding:5cqw 4.4cqw;}
+
+/* Hook A elements */
+.alert-stamp{align-self:center;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:6.4cqw;font-weight:900;letter-spacing:0.07em;padding:2.2cqw 7cqw;border-radius:2cqw;box-shadow:0 0 6cqw 2cqw rgba(239,68,68,0.55),0 2cqw 8cqw rgba(0,0,0,0.6);text-align:center;flex:none;}
+.stat-cards{display:flex;gap:3cqw;flex:none;}
+.stat-cards .card{flex:1;padding:3.4cqw;gap:1.4cqw;align-items:center;}
+.stat-cards .ic{width:8cqw;height:8cqw;}
+.stat-cards .val{font-size:5.6cqw;text-align:center;}
+.stat-cards .lab{font-size:3.4cqw;text-align:center;}
+.countdown-row{display:flex;align-items:center;justify-content:center;gap:5cqw;flex:none;}
+.digit-reveal{text-align:center;font-size:12cqw;font-weight:900;color:var(--red);letter-spacing:-0.03em;flex:none;line-height:1;text-shadow:0 0 4cqw rgba(99,102,241,0.6);}
+.answer-line{text-align:center;font-size:4.2cqw;font-weight:800;color:rgba(255,255,255,0.80);flex:none;}
+
+/* Bar chart */
+.bar-chart-wrap{display:flex;flex-direction:column;gap:2.4cqw;padding:3cqw;flex:none;}
+.bar-row{display:flex;align-items:center;gap:2cqw;}
+.bar-label{font-size:3.6cqw;font-weight:700;color:var(--ink-dim);width:24cqw;flex:none;}
+.bar-bg{flex:1;height:5.5cqw;border-radius:2.75cqw;background:rgba(99,102,241,0.10);overflow:hidden;}
+.bar-fill{height:100%;border-radius:2.75cqw;transition:none;}
+.bar-val{font-size:3.4cqw;font-weight:800;color:var(--ink);width:10cqw;text-align:right;flex:none;}
+
+/* Follow card */
+.follow-card{padding:3.4cqw 4cqw;display:flex;align-items:center;gap:3cqw;flex:none;}
+.follow-ic{flex:none;width:11cqw;height:11cqw;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;}
+.follow-ic svg{width:55%;height:55%;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.follow-text b{display:block;font-size:4.6cqw;font-weight:900;color:var(--ink);line-height:1.1;}
+.follow-text span{display:block;font-size:3.6cqw;font-weight:700;color:var(--ink-dim);}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <canvas id="grain" width="1080" height="1920"></canvas>
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div>
+
+  <!-- S1 · Hook A — Countdown + Digit Reveal -->
+  <section class="scene" id="s1"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>TARIFF ALERT</div>
+    <div class="alert-stamp" id="stamp">INDIA EXPORTS</div>
+    <div class="stat-cards">
+      <div class="glass card" data-a="up:0.9:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-5 7 5v12"/><rect x="9" y="13" width="6" height="7"/></svg></span>
+        <p class="val" id="ctr1">$0B</p>
+        <p class="lab">Annual Exports</p>
+      </div>
+      <div class="glass card" data-a="up:1.1:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><polygon class="fs" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <p class="val" style="color:#ef4444" id="ctr2">0%</p>
+        <p class="lab">Tariff Proposed</p>
+      </div>
+      <div class="glass card" data-a="up:1.3:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <p class="val" style="color:#22c55e" id="ctr3">0%</p>
+        <p class="lab">With Trade Deal</p>
+      </div>
+    </div>
+    <div class="countdown-row">
+      <svg id="cdsvg" width="108" height="108" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.5"/>
+        <circle id="cdArc" cx="18" cy="18" r="15.5" fill="none" stroke="#f59e0b" stroke-width="2.5"
+          stroke-dasharray="97.4" stroke-dashoffset="0" stroke-linecap="round"
+          transform="rotate(-90 18 18)"/>
+        <text id="cdNum" x="18" y="23" text-anchor="middle" font-size="13" font-weight="900"
+          fill="#fff" font-family="Inter,system-ui,sans-serif">5</text>
+      </svg>
+    </div>
+    <div class="digit-reveal" id="digReveal">25%</div>
+    <p class="answer-line" id="ansLine">The impact on your portfolio ↓</p>
+  </div></section>
+
+  <!-- S2 · Reveal — Sector exposure -->
+  <section class="scene" id="s2"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>INDIA US EXPORTS</div>
+    <h2 class="h" data-split="0.4">$104B exports. 25% tariff proposed.</h2>
+    <div class="glass bar-chart-wrap" data-a="pop:0.8:0.7">
+      <div class="bar-row">
+        <span class="bar-label">Textiles</span>
+        <div class="bar-bg"><div class="bar-fill" id="b_tex" style="width:0%;background:#ef4444;"></div></div>
+        <span class="bar-val" style="color:#ef4444">HIGH RISK</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Gems &amp; Jwlry</span>
+        <div class="bar-bg"><div class="bar-fill" id="b_gem" style="width:0%;background:#f97316;"></div></div>
+        <span class="bar-val" style="color:#f97316">HIGH RISK</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Chemicals</span>
+        <div class="bar-bg"><div class="bar-fill" id="b_che" style="width:0%;background:#eab308;"></div></div>
+        <span class="bar-val" style="color:#ca8a04">MED RISK</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Pharma</span>
+        <div class="bar-bg"><div class="bar-fill" id="b_pha" style="width:0%;background:#22c55e;"></div></div>
+        <span class="bar-val" style="color:#16a34a">INSULATED</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Electronics</span>
+        <div class="bar-bg"><div class="bar-fill" id="b_ele" style="width:0%;background:#22c55e;"></div></div>
+        <span class="bar-val" style="color:#16a34a">INSULATED</span>
+      </div>
+    </div>
+    <div class="glass card" data-a="up:2.1:0.7" style="flex-direction:row;align-items:center;gap:3cqw;padding:3.2cqw;">
+      <span class="ic"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+      <div><p class="lab">Monthly export pace to US (record FY27)</p><p class="val mid">$8.4 billion / month</p></div>
+    </div>
+  </div></section>
+
+  <!-- S3 · Why — Section 301 / deal / timeline -->
+  <section class="scene" id="s3"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>WHY THIS MATTERS</div>
+    <h2 class="h" data-split="0.4">What is driving the tariff risk</h2>
+    <div class="glass row-chip" data-a="right:1.0:0.65">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></span>
+      <span class="t">US Section 301 overcapacity probe on Indian goods since Nov 2026</span>
+    </div>
+    <div class="glass row-chip" data-a="right:1.45:0.65">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span class="t">India-US trade deal cuts rate to 17% — saves India ₹65,000 Cr</span>
+    </div>
+    <div class="glass row-chip" data-a="right:1.9:0.65">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span class="t">Public hearings: Jan 25, 2027 · Final decision expected after</span>
+    </div>
+    <div class="glass card" data-a="up:2.6:0.6" style="flex-direction:row;align-items:center;gap:3cqw;padding:3.2cqw;">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+      <div><p class="lab">India's US exports are still at record high</p><p class="val mid" style="font-size:4.6cqw;">+30% YoY · 45% outside tariff shield</p></div>
+    </div>
+  </div></section>
+
+  <!-- S4 · What it means for YOU -->
+  <section class="scene" id="s4"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>WHAT IT MEANS</div>
+    <h2 class="h" data-split="0.4">How it affects your portfolio</h2>
+    <div class="glass card" data-a="up:0.8:0.6" style="gap:1.8cqw;padding:3.4cqw;">
+      <div style="display:flex;align-items:center;gap:2.4cqw;">
+        <span class="ic"><svg viewBox="0 0 24 24"><polygon class="fs" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <p class="val" style="font-size:4.6cqw;">Textiles · Gems · Chemicals</p>
+      </div>
+      <p class="lab">Tariff risk elevated — assess export-heavy holdings in these sectors.</p>
+    </div>
+    <div class="glass card" data-a="up:1.4:0.6" style="gap:1.8cqw;padding:3.4cqw;">
+      <div style="display:flex;align-items:center;gap:2.4cqw;">
+        <span class="ic" style="background:rgba(34,197,94,0.14);"><svg viewBox="0 0 24 24" style="stroke:#22c55e;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <p class="val" style="font-size:4.6cqw;color:#15803d;">Pharma · IT · Electronics</p>
+      </div>
+      <p class="lab">Relatively insulated — not in Section 301 scope per Jefferies.</p>
+    </div>
+    <div class="glass card" data-a="up:2.0:0.6" style="gap:1.8cqw;padding:3.4cqw;">
+      <div style="display:flex;align-items:center;gap:2.4cqw;">
+        <span class="ic"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+        <p class="val" style="font-size:4.6cqw;">FPI: $10.8B in since Oct 2026</p>
+      </div>
+      <p class="lab">Deal progress is the swing factor — watch Jan 2027.</p>
+    </div>
+    <p style="text-align:center;font-size:3.3cqw;font-weight:700;color:rgba(255,255,255,0.52);margin:0;flex:none;">Educational content only. Do your own research.</p>
+  </div></section>
+
+  <!-- S5 · Data grid -->
+  <section class="scene" id="s5"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>KEY NUMBERS</div>
+    <h2 class="h" data-split="0.4">The numbers at stake</h2>
+    <div class="grid2">
+      <div class="glass card pillar" data-a="pop:0.9:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-5 7 5v12"/><rect x="9" y="13" width="6" height="7"/></svg></span>
+        <p class="val">$104B</p>
+        <p class="lab">India annual exports to US</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.15:0.55">
+        <span class="ic" style="background:rgba(239,68,68,0.12);"><svg viewBox="0 0 24 24" style="stroke:#ef4444;"><polygon class="fs" style="fill:#ef4444;stroke:none;" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <p class="val" style="color:#ef4444;">25%</p>
+        <p class="lab">Tariff proposed by US</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.4:0.55">
+        <span class="ic" style="background:rgba(34,197,94,0.12);"><svg viewBox="0 0 24 24" style="stroke:#22c55e;"><path d="M9 11l3 3L22 4"/></svg></span>
+        <p class="val" style="color:#15803d;">17%</p>
+        <p class="lab">With India-US trade deal</p>
+      </div>
+      <div class="glass card pillar" data-a="pop:1.65:0.55">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></span>
+        <p class="val">Jan 2027</p>
+        <p class="lab">US hearings · then decision</p>
+      </div>
+    </div>
+    <div class="glass card" data-a="up:2.3:0.6" style="padding:3cqw 3.6cqw;">
+      <p class="lab" style="text-align:center;font-size:3.5cqw;">Source: Jefferies via Business Standard · Nov 26, 2026</p>
+    </div>
+  </div></section>
+
+  <!-- S6 · CTA + Follow (NO exit fade — isLast guard) -->
+  <section class="scene" id="s6"><div class="inner">
+    <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>STAY INFORMED</div>
+    <div class="glass card tk" data-a="pop:0.9:0.7" style="gap:3.4cqw;">
+      <div class="tick" data-a="right:1.2:0.5">
+        <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+        <span class="t">25% tariff proposed on $104B India exports</span>
+      </div>
+      <div class="tick" data-a="right:1.65:0.5">
+        <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+        <span class="t">Trade deal cuts it to 17% — saves ₹65,000 Cr</span>
+      </div>
+      <div class="tick" data-a="right:2.1:0.5">
+        <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+        <span class="t">Decision expected after Jan 2027 hearings</span>
+      </div>
+    </div>
+    <div class="glass card" data-a="up:2.8:0.6" style="padding:3.4cqw;text-align:center;">
+      <p class="val" style="font-size:5cqw;">Which sector do you hold?</p>
+      <p class="lab" style="font-size:4.2cqw;">Textile / Pharma / IT / Gems — comment below</p>
+    </div>
+    <div class="glass follow-card" data-a="pop:3.5:0.65">
+      <div class="follow-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="follow-text"><b>Follow @finpulsemarkets</b><span>Market moves in 45 seconds</span></div>
+    </div>
+  </div></section>
+
+  <div class="handle">@finpulsemarkets</div>
+</div>
+
+<script>
+var DURS=[7,7,7,7.5,7,9.5];
+window.COVER_T=0.5;
+var OUT=0.4;
+var STARTS=[];(function(){var a=0;DURS.forEach(function(d){STARTS.push(a);a+=d;});})();
+window.TOTAL=DURS.reduce(function(a,b){return a+b;},0);
+
+var clamp=function(x,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return Math.min(b,Math.max(a,x));};
+var E={
+  outCubic:function(x){return 1-Math.pow(1-x,3);},
+  outBack:function(x){var s=1.5,c=s+1;return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2);},
+  inCubic:function(x){return x*x*x;},
+  inOut:function(x){return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+};
+var $=function(id){return document.getElementById(id);};
+
+// --- Audio engine (10 SFX keys, lazy after first tap) ---
+var CTX=null,SFX_CUED={},SFX_DATA={
+  whoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  tick:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  beep:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  final_beep:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  reveal_whoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  impact:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  swoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  glass_pop:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  ding:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  pulse:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+};
+function initAudio(){if(CTX)return;try{CTX=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function cue(T,name,vol){
+  var key=name+'@'+T.toFixed(2);
+  if(SFX_CUED[key])return;
+  SFX_CUED[key]=true;
+  if(!CTX)return;
+  try{
+    var b=atob(SFX_DATA[name]),arr=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++)arr[i]=b.charCodeAt(i);
+    CTX.decodeAudioData(arr.buffer,function(buf){
+      var src=CTX.createBufferSource(),gain=CTX.createGain();
+      gain.gain.value=vol||1;src.buffer=buf;src.connect(gain);gain.connect(CTX.destination);src.start();
+    });
+  }catch(e){}
+}
+document.addEventListener('click',initAudio,{once:true});
+
+// --- Grain canvas (per-frame LCG noise for high entropy / high bitrate) ---
+var gCanvas=$('grain'),gCtx=gCanvas.getContext('2d');
+var lcgSeed=12345;
+function drawGrain(T){
+  var imgd=gCtx.createImageData(1080,1920),d=imgd.data;
+  lcgSeed=Math.floor(T*7919+1)&0xffffffff;
+  for(var i=0;i<d.length;i+=4){
+    lcgSeed=(lcgSeed*1664525+1013904223)&0xffffffff;
+    var v=(lcgSeed>>>0)&255;
+    d[i]=v;d[i+1]=v;d[i+2]=v;d[i+3]=255;
+  }
+  gCtx.putImageData(imgd,0,0);
+}
+
+// --- Blobs ---
+function blob(el,color,size,x,y){
+  el.style.width=size+'cqw';el.style.height=size+'cqw';
+  el.style.left=x+'cqw';el.style.top=y+'cqw';
+  el.style.background='radial-gradient(closest-side,'+color+' 0%,'+color+' 38%,rgba(0,0,0,0) 100%)';
+}
+blob($('b1'),'rgba(109,40,217,0.80)',130,-38,-38);
+blob($('b2'),'rgba(37,99,235,0.72)',100,55,65);
+blob($('b3'),'rgba(79,70,229,0.65)',115,-22,118);
+blob($('b4'),'rgba(245,158,11,0.55)',75,56,115);
+function orbs(T){
+  $('b1').style.transform='translate('+(9*Math.sin(T*0.45)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.38)).toFixed(2)+'cqw)';
+  $('b2').style.transform='translate('+(-10*Math.sin(T*0.36+1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.41)).toFixed(2)+'cqw)';
+  $('b3').style.transform='translate('+(10*Math.cos(T*0.33)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.4+2)).toFixed(2)+'cqw)';
+  $('b4').style.transform='translate('+(-8*Math.cos(T*0.5+1)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.47)).toFixed(2)+'cqw)';
+}
+
+// --- Split headlines ---
+document.querySelectorAll('.h[data-split]').forEach(function(h){
+  var base=parseFloat(h.getAttribute('data-split'));
+  var txt=h.textContent.trim().split(/\s+/);
+  h.textContent='';
+  txt.forEach(function(w,i){
+    var s=document.createElement('span');s.className='w';s.textContent=w;
+    s._a={k:'up',s:base+i*0.08,d:0.6};
+    h.appendChild(s);
+    if(i<txt.length-1)h.appendChild(document.createTextNode(' '));
+  });
+});
+
+// --- Gather animated elements ---
+var scenes=Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els=[];
+  sc.querySelectorAll('[data-a]').forEach(function(el){
+    var p=el.getAttribute('data-a').split(':');
+    el._a={k:p[0],s:parseFloat(p[1]),d:parseFloat(p[2])};
+    sc._els.push(el);
+  });
+  sc.querySelectorAll('.h .w').forEach(function(el){sc._els.push(el);});
+  sc._glass=Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+});
+
+function applyAnim(el,t){
+  var a=el._a,p=clamp((t-a.s)/a.d),e=E.outCubic(p),b=E.outBack(p),o=clamp(p*2),x=0,y=0,s=1;
+  if(a.k==='pop'){s=0.86+0.14*b;y=(1-e)*6;}
+  else if(a.k==='up'){y=(1-e)*7;}
+  else if(a.k==='drop'){y=-(1-e)*6;s=0.94+0.06*b;}
+  else if(a.k==='left'){x=-(1-e)*18;}
+  else if(a.k==='right'){x=(1-e)*18;}
+  el.style.opacity=o;
+  el.style.transform='translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+// --- S1: Hook A ---
+function s1(t){
+  // Alert stamp snap-in (scale 1.9→1 with rotation)
+  var sp=clamp((t-0.1)/0.35),ss=0.3+1.7*E.outBack(sp),rot=(1-E.outCubic(clamp((t-0.1)/0.2)))*-9;
+  $('stamp').style.transform='scale('+Math.min(ss,1.9).toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+  $('stamp').style.opacity=clamp(sp*3);
+  if(t>0.1&&t<0.45) cue(t,'whoosh',2.3);
+  // Counters
+  var c1=Math.round(104*E.outCubic(clamp((t-0.9)/0.8)));
+  $('ctr1').textContent='$'+c1+'B';
+  var c2=Math.round(25*E.outCubic(clamp((t-1.1)/0.6)));
+  $('ctr2').textContent=c2+'%';
+  var c3=Math.round(17*E.outCubic(clamp((t-1.3)/0.6)));
+  $('ctr3').textContent=c3+'%';
+  if(t>1.1&&t<1.4) cue(t,'tick',1.3);
+  // Countdown 5→1
+  var cdProg=clamp((t-2.0)/4.6),num=Math.max(1,5-Math.floor(cdProg*4.6)),arc=97.4*(1-cdProg);
+  $('cdNum').textContent=num;
+  $('cdArc').setAttribute('stroke-dashoffset',arc.toFixed(1));
+  $('cdArc').setAttribute('stroke',num<=2?'#ef4444':'#f59e0b');
+  if(t>2.0&&t<2.3) cue(t,'beep',1.0);
+  if(t>5.5&&t<5.8) cue(t,'final_beep',1.2);
+  // Digit reveal
+  var drP=clamp((t-5.5)/0.6);
+  $('digReveal').style.opacity=E.outCubic(drP);
+  $('digReveal').style.transform='scale('+(0.5+0.5*E.outBack(drP)).toFixed(3)+')';
+  if(t>5.5&&t<5.8) cue(t,'reveal_whoosh',2.0);
+  // Answer line
+  $('ansLine').style.opacity=E.outCubic(clamp((t-6.2)/0.5));
+}
+
+// --- S2: Bar chart ---
+var bars=[
+  {id:'b_tex',target:88,start:0.8,dur:0.7},
+  {id:'b_gem',target:72,start:1.0,dur:0.7},
+  {id:'b_che',target:55,start:1.2,dur:0.7},
+  {id:'b_pha',target:32,start:1.6,dur:0.6},
+  {id:'b_ele',target:28,start:1.9,dur:0.6}
+];
+function s2(t){
+  bars.forEach(function(b){
+    $(b.id).style.width=(b.target*E.outCubic(clamp((t-b.start)/b.dur))).toFixed(1)+'%';
+  });
+  if(t>0.8&&t<1.1) cue(t,'swoosh',1.1);
+}
+
+// --- S3 ---
+function s3(t){
+  if(t>1.0&&t<1.3) cue(t,'glass_pop',1.0);
+}
+
+// --- S4 ---
+function s4(t){
+  if(t>0.8&&t<1.1) cue(t,'glass_pop',1.0);
+  if(t>1.4&&t<1.7) cue(t,'ding',1.2);
+  if(t>2.0&&t<2.3) cue(t,'ding',1.2);
+}
+
+// --- S5 ---
+function s5(t){
+  if(t>0.9&&t<1.2) cue(t,'glass_pop',1.0);
+}
+
+// --- S6: CTA with isLast guard ---
+var cks=Array.prototype.slice.call(document.querySelectorAll('.ck'));
+cks.forEach(function(c){c.style.strokeDasharray='1';c.style.strokeDashoffset='1';});
+function s6(t){
+  cks.forEach(function(c,i){c.style.strokeDashoffset=1-E.outCubic(clamp((t-(1.45+i*0.45))/0.35));});
+  if(t>1.2&&t<1.5) cue(t,'ding',1.5);
+  if(t>1.65&&t<1.95) cue(t,'ding',1.5);
+  if(t>2.1&&t<2.4) cue(t,'pulse',1.3);
+}
+
+var FX=[s1,s2,s3,s4,s5,s6];
+
+window.setT=function(T){
+  drawGrain(T);
+  orbs(T);
+  var i=0;for(var k=0;k<STARTS.length;k++)if(T>=STARTS[k]-1e-6)i=k;
+  var t=T-STARTS[i],d=DURS[i],isLast=(i===scenes.length-1);
+  scenes.forEach(function(sc,k){sc.classList.toggle('on',k===i);});
+  var sc=scenes[i];
+  sc._els.forEach(function(el){applyAnim(el,t);});
+  FX[i](t);
+  sc._glass.forEach(function(g,gi){
+    var q=((t*0.45+gi*0.27)%1);
+    g.style.setProperty('--sw',(q<0.45?(-130+260*(q/0.45)):160).toFixed(1)+'%');
+  });
+  var inner=sc.querySelector('.inner');
+  if(!isLast){
+    var o=clamp((t-(d-OUT))/OUT);
+    inner.style.opacity=1-E.inCubic(o);
+    inner.style.transform='translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+  } else {
+    inner.style.opacity='1';
+    inner.style.transform='none';
+  }
+  var pill=sc.querySelector('.tag-pill');
+  if(pill){var base=pill.style.transform||'';pill.style.transform=base+' translateY('+(Math.sin(T*2)*0.5).toFixed(3)+'cqw)';}
+};
+setT(0.5);
+</script>
+</body>
+</html>
