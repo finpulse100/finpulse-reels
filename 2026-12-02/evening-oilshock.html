@@ -1,0 +1,612 @@
+<!doctype html>
+<!--
+  FIN PULSE · Evening Reel · 2026-12-02
+  Story: Sensex −852 pts — Strait of Hormuz Oil Crisis + RBI Dec 4 Fears
+  Hook: "Everyone expected a rally after 7.9% GDP. Sensex fell for the 2nd straight day."
+  Hook B Evening: Chain Reaction Reveal (Hormuz → Brent $96 → Sensex −852)
+  Palette: Petroleum dark #060a0f · blobs petroleum-blue / orange / red / teal
+  Music (FFmpeg): miromaxmusic-music-promotion-no-copyright-513944.mp3
+  DURS: [7, 7, 7, 7.5, 7, 9.5] = 45.0s
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fin Pulse · Dec 2 Evening · Oil Shock</title>
+<style>
+:root {
+  --bg:       #060a0f;
+  --ink:      #0a1628;
+  --ink-dim:  rgba(10,22,40,0.75);
+  --chip-bg:  #0d1f35;
+  --chip-ink: #93c5fd;
+  --accent:   #f97316;
+  --accent2:  #ef4444;
+  --pos:      #16a34a;
+  --font:     'Inter','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.frame{
+  position:relative;width:1080px;height:1920px;
+  container-type:inline-size;overflow:hidden;
+  background:var(--bg);font-family:var(--font);
+  color:var(--ink);font-variant-numeric:tabular-nums
+}
+
+/* Blobs */
+.blob{position:absolute;border-radius:50%;will-change:transform;pointer-events:none}
+
+/* Scenes */
+.scene{position:absolute;inset:0;display:none;pointer-events:none}
+.scene.on{display:block}
+
+/* Safe zone inner */
+.inner{
+  position:absolute;inset:0;
+  padding:17cqw 11cqw 30cqw 6cqw;
+  display:flex;flex-direction:column;
+  justify-content:center;gap:3.8cqw;
+  min-width:0
+}
+
+/* Tag pill */
+.pill{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:2.4cqw;
+  padding:2.2cqw 5.8cqw;border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,0.84),rgba(255,255,255,0.56));
+  backdrop-filter:blur(36px) saturate(110%);
+  border:2px solid rgba(255,255,255,0.92);
+  box-shadow:0 2cqw 7cqw rgba(0,0,0,0.55),
+             inset 0 0.5cqw 1.2cqw rgba(255,255,255,0.90);
+  font-size:4.6cqw;font-weight:800;line-height:1.2;
+  color:var(--ink);white-space:nowrap;flex:none
+}
+.pill .dot{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--accent);flex:none}
+
+/* Headlines */
+.h{
+  color:#fff;font-size:9cqw;font-weight:800;
+  letter-spacing:-0.025em;line-height:1.1;
+  text-wrap:balance;text-align:left;flex:none;
+  text-shadow:0 0.6cqw 2.8cqw rgba(0,0,0,0.55)
+}
+.h .w{display:inline-block}
+
+/* Glass cards */
+.glass{
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,0.88);
+  border:3px solid rgba(255,255,255,0.95);
+  border-radius:4cqw;
+  box-shadow:0 2cqw 7cqw rgba(0,0,0,0.50)
+}
+.glass::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,0.52) 50%,transparent 64%);
+  transform:translateX(var(--sw,-130%))
+}
+.card{padding:4cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.lab{font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim)}
+.val{font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--ink)}
+.big{font-size:7.4cqw}
+.mid{font-size:5.6cqw}
+.sub{font-size:3.4cqw;font-weight:700;color:var(--ink-dim);line-height:1.2}
+.neg{color:#dc2626!important}
+.pos{color:#16a34a!important}
+.ora{color:#ea580c!important}
+
+/* Icon circle */
+.ic{
+  flex:none;width:9cqw;height:9cqw;border-radius:50%;
+  background:var(--chip-bg);display:grid;place-items:center
+}
+.ic svg{width:52%;height:52%;stroke:var(--chip-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Row chip */
+.rowchip{display:flex;align-items:center;gap:3cqw;padding:2.6cqw 3.6cqw;flex:none}
+.rowchip .ic{width:8.6cqw;height:8.6cqw}
+.rowchip .t{font-size:4.4cqw;font-weight:800;line-height:1.15;color:var(--ink)}
+
+/* 2×2 grid */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;flex:none}
+.pillar{padding:3.4cqw;gap:2cqw}
+.pillar .val{font-size:5.4cqw}
+.pillar .ic{width:8.4cqw;height:8.4cqw}
+
+/* Chain row (Hook B) */
+.chain-row{display:flex;align-items:center;gap:1.4cqw;flex:none}
+.ccard{
+  flex:0 0 22.5cqw;
+  padding:2.6cqw 2cqw;gap:1.4cqw;
+  align-items:center;text-align:center
+}
+.ccard .ic{width:7.6cqw;height:7.6cqw;align-self:center}
+.ccard .lab{font-size:3.2cqw}
+.ccard .val{font-size:4.4cqw}
+.carrow{
+  flex:0 0 3cqw;display:flex;align-items:center;justify-content:center;
+  transform-origin:left center;opacity:0
+}
+.carrow svg{
+  width:3cqw;height:3cqw;
+  stroke:rgba(255,255,255,0.65);fill:none;
+  stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round
+}
+
+/* Tick row */
+.tick{display:flex;align-items:center;gap:3cqw}
+.tick .t{font-size:4.4cqw;font-weight:800;line-height:1.2;color:var(--ink)}
+.tick .ic{width:8.2cqw;height:8.2cqw;min-width:8.2cqw}
+.tick .ic svg .ck{stroke:var(--chip-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+
+/* Handle */
+.handle{
+  position:absolute;bottom:31cqw;right:12cqw;
+  font-size:3.2cqw;font-weight:700;
+  color:rgba(255,255,255,0.68);
+  letter-spacing:0.01em;z-index:50;pointer-events:none
+}
+
+/* Disclaimer */
+.disclaim{
+  font-size:3cqw;font-weight:600;text-align:center;flex:none;
+  color:rgba(255,255,255,0.52)
+}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Blobs -->
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div class="blob" id="b4"></div>
+
+  <!-- Persistent handle -->
+  <div class="handle">@finpulsemarkets</div>
+
+  <!-- Grain canvas (entropy for CRF 10 encoding) -->
+  <canvas id="grain" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0.052;pointer-events:none;z-index:98;mix-blend-mode:overlay"></canvas>
+
+  <!-- S1 · Hook B — Chain Reaction Reveal -->
+  <section class="scene" id="s1">
+    <div class="inner" style="gap:4.4cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>MARKETS TODAY</div>
+      <h2 class="h" data-split="0.28" style="font-size:8.6cqw">Everyone expected a rally after 7.9% GDP.</h2>
+      <!-- Chain row -->
+      <div class="chain-row">
+        <div class="glass card ccard" id="cc1" data-a="pop:0.90:0.65">
+          <span class="ic">
+            <svg viewBox="0 0 24 24"><path d="M3 17l4-10h10l4 10"/><path d="M5 17h14"/><circle cx="12" cy="9" r="1"/></svg>
+          </span>
+          <p class="lab">HORMUZ</p>
+          <p class="val" style="font-size:4.2cqw">3 mines</p>
+        </div>
+        <div class="carrow" id="ca1"><svg viewBox="0 0 16 16"><path d="M2 8h10M8 4l4 4-4 4"/></svg></div>
+        <div class="glass card ccard" id="cc2" data-a="pop:1.55:0.65">
+          <span class="ic">
+            <svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 5.5 5 9a5 5 0 01-10 0c0-3.5 2-6 5-9z"/><circle cx="12" cy="11" r="2"/></svg>
+          </span>
+          <p class="lab">BRENT</p>
+          <p class="val ora" style="font-size:4.2cqw">$96/bbl</p>
+        </div>
+        <div class="carrow" id="ca2"><svg viewBox="0 0 16 16"><path d="M2 8h10M8 4l4 4-4 4"/></svg></div>
+        <div class="glass card ccard" id="cc3" data-a="pop:2.20:0.65" style="border-color:rgba(220,38,38,0.65)">
+          <span class="ic" style="background:#3f0808">
+            <svg viewBox="0 0 24 24" style="stroke:#fca5a5"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+          </span>
+          <p class="lab">SENSEX</p>
+          <p class="val neg" id="n852" style="font-size:4.2cqw">−852 pts</p>
+        </div>
+      </div>
+      <!-- RBI bottom card -->
+      <div class="glass card" data-a="pop:3.10:0.70" style="flex-direction:row;align-items:center;justify-content:space-between;padding:3.2cqw 4cqw;gap:3cqw">
+        <div>
+          <p class="lab">RBI DECISION</p>
+          <p class="val big" style="font-size:7.2cqw">Dec 4</p>
+        </div>
+        <div style="text-align:right">
+          <p class="lab">Rate hike expected</p>
+          <p class="val mid" style="font-size:4.8cqw;color:#ea580c">25 bps</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 · What happened -->
+  <section class="scene" id="s2">
+    <div class="inner" style="gap:4cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>WHAT HAPPENED</div>
+      <h2 class="h" data-split="0.28">Sensex fell for the 2nd straight day</h2>
+      <!-- Main data card -->
+      <div class="glass card" data-a="pop:0.85:0.80" style="padding:3.6cqw">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3cqw">
+          <div>
+            <p class="lab">BSE SENSEX · DEC 2 CLOSE</p>
+            <p class="val big neg" id="ctr852" style="font-size:7.2cqw">−852</p>
+            <p class="sub">83,630.69 pts</p>
+          </div>
+          <div style="text-align:right">
+            <p class="lab">NSE NIFTY 50</p>
+            <p class="val mid neg">−223 pts</p>
+            <p class="sub">25,670 close</p>
+          </div>
+        </div>
+        <!-- Bar chart: 2-day decline -->
+        <svg viewBox="0 0 110 42" style="width:100%;height:auto;display:block;margin-top:2cqw" id="chart">
+          <line x1="8" y1="34" x2="102" y2="34" stroke="rgba(10,22,40,0.20)" stroke-width="0.5"/>
+          <rect id="bar1" x="22" y="34" width="22" height="0" rx="1.5" fill="rgba(249,115,22,0.75)"/>
+          <rect id="bar2" x="66" y="34" width="22" height="0" rx="1.5" fill="#dc2626"/>
+          <text id="lbl1t" x="33" y="39.5" font-size="3.4" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="rgba(10,22,40,0.65)">Dec 1</text>
+          <text id="lbl2t" x="77" y="39.5" font-size="3.4" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#dc2626">Dec 2</text>
+          <text id="lbl1v" x="33" y="32.5" font-size="3" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="rgba(10,22,40,0.60)" opacity="0">−537</text>
+          <text id="lbl2v" x="77" y="32.5" font-size="3" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#dc2626" opacity="0">−852</text>
+          <text x="55" y="8" font-size="3.6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="rgba(10,22,40,0.55)">2 consecutive down days · −1,389 pts total</text>
+        </svg>
+      </div>
+      <!-- Breadth card -->
+      <div class="glass rowchip" data-a="pop:2.60:0.65">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <div>
+          <p class="lab">BSE MARKET BREADTH</p>
+          <p class="val mid">2,581 fell · 1,819 rose</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 · Why it fell -->
+  <section class="scene" id="s3">
+    <div class="inner" style="gap:3.6cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>WHY IT FELL</div>
+      <h2 class="h" data-split="0.28">Three forces hit at once</h2>
+      <div class="glass rowchip" data-a="right:0.85:0.65">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l4-10h10l4 10"/><path d="M5 17h14"/><circle cx="9" cy="11" r="0.8"/><circle cx="15" cy="11" r="0.8"/></svg></span>
+        <span class="t">Strait of Hormuz — tanker mine strikes; supply fears</span>
+      </div>
+      <div class="glass rowchip" data-a="right:1.45:0.65">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 5.5 5 9a5 5 0 01-10 0c0-3.5 2-6 5-9z"/><circle cx="12" cy="11" r="2"/></svg></span>
+        <span class="t">Brent crude surged to $96/bbl — up 1.6% on the day</span>
+      </div>
+      <div class="glass rowchip" data-a="right:2.05:0.65">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg></span>
+        <span class="t">RBI MPC meets Dec 2–4 — 25 bps rate hike priced in</span>
+      </div>
+      <div class="glass rowchip" data-a="right:2.65:0.65">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <span class="t">US Fed hawkish tone; rising US bond yields pressure IT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 · Portfolio impact -->
+  <section class="scene" id="s4">
+    <div class="inner" style="gap:3.8cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>FOR YOUR PORTFOLIO</div>
+      <h2 class="h" data-split="0.28" style="font-size:8.4cqw">Who's affected today</h2>
+      <div class="glass card" data-a="pop:0.85:0.65">
+        <div style="display:flex;align-items:center;gap:2.6cqw">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <div>
+            <p class="lab">IT SECTOR</p>
+            <p class="val mid neg">TCS −4.19% · HCL −2.80% · IT Index −2.05%</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:1.55:0.65">
+        <div style="display:flex;align-items:center;gap:2.6cqw">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 5.5 5 9a5 5 0 01-10 0c0-3.5 2-6 5-9z"/><circle cx="12" cy="11" r="2"/></svg></span>
+          <div>
+            <p class="lab">AVIATION + ENERGY</p>
+            <p class="val mid neg">IndiGo −3.24% · Oil &amp; Gas sector −1.82%</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:2.25:0.65">
+        <div style="display:flex;align-items:center;gap:2.6cqw">
+          <span class="ic" style="background:#0a1f10"><svg viewBox="0 0 24 24" style="stroke:#86efac"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg></span>
+          <div>
+            <p class="lab">HOME LOAN BORROWERS</p>
+            <p class="val mid" style="color:#ea580c">RBI Dec 4 · 25 bps hike → 5.75% repo rate</p>
+          </div>
+        </div>
+      </div>
+      <p class="disclaim">Educational content. Dec 2, 2026 close data. Not a recommendation.</p>
+    </div>
+  </section>
+
+  <!-- S5 · Data grid -->
+  <section class="scene" id="s5">
+    <div class="inner" style="gap:3.6cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>THE NUMBERS</div>
+      <h2 class="h" data-split="0.28">December 2 close snapshot</h2>
+      <div class="grid2">
+        <div class="glass card pillar" data-a="pop:0.85:0.60">
+          <span class="ic"><svg viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+          <p class="lab">SENSEX</p>
+          <p class="val neg" style="font-size:5.4cqw">−852 pts</p>
+          <p class="sub">83,630.69 close</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.15:0.60">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 5.5 5 9a5 5 0 01-10 0c0-3.5 2-6 5-9z"/><circle cx="12" cy="11" r="2"/></svg></span>
+          <p class="lab">BRENT CRUDE</p>
+          <p class="val pos" style="font-size:5.4cqw">$96.32</p>
+          <p class="sub">+1.61% per barrel</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.45:0.60">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <p class="lab">NIFTY IT</p>
+          <p class="val neg" style="font-size:5.4cqw">−2.05%</p>
+          <p class="sub">TCS −4.19%</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.75:0.60">
+          <span class="ic" style="background:#1a0d00"><svg viewBox="0 0 24 24" style="stroke:#fb923c"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg></span>
+          <p class="lab">RBI DECISION</p>
+          <p class="val ora" style="font-size:5.4cqw">Dec 4</p>
+          <p class="sub">25 bps hike expected</p>
+        </div>
+      </div>
+      <p class="disclaim">Source: PTI · Business Standard · BSE India · Dec 2, 2026</p>
+    </div>
+  </section>
+
+  <!-- S6 · CTA + Follow (NO exit fade per isLast guard) -->
+  <section class="scene" id="s6">
+    <div class="inner" style="gap:4.6cqw">
+      <div class="pill" data-a="drop:0.05:0.60"><span class="dot"></span>KEY TAKEAWAYS</div>
+      <h2 class="h" data-split="0.28" style="font-size:8.4cqw">What to watch next</h2>
+      <!-- Tick list card -->
+      <div class="glass card" data-a="pop:0.85:0.70" style="padding:4.4cqw;gap:3.8cqw">
+        <div class="tick" data-a="right:1.05:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M5 13l4 4L19 7"/></svg></span>
+          <span class="t">Oil above $96 = higher inflation + RBI stays hawkish</span>
+        </div>
+        <div class="tick" data-a="right:1.50:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M5 13l4 4L19 7"/></svg></span>
+          <span class="t">IT and rate-sensitive stocks under most pressure</span>
+        </div>
+        <div class="tick" data-a="right:1.95:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M5 13l4 4L19 7"/></svg></span>
+          <span class="t">Watch Dec 4 RBI call — could swing markets either way</span>
+        </div>
+      </div>
+      <!-- CTA card -->
+      <div class="glass card" data-a="pop:2.70:0.65" style="padding:3.6cqw;text-align:center">
+        <p class="val" style="font-size:5cqw;line-height:1.25;color:var(--ink)">Which sector are you holding?<br>Drop it below ↓</p>
+      </div>
+      <!-- Follow card -->
+      <div class="glass card" data-a="pop:3.60:0.65" style="flex-direction:row;align-items:center;justify-content:space-between;padding:3.2cqw 4cqw;gap:3cqw">
+        <div>
+          <p class="lab">FOLLOW FOR DAILY MARKET REELS</p>
+          <p class="val mid">@finpulsemarkets</p>
+        </div>
+        <span class="ic" style="background:var(--accent);min-width:10cqw;height:10cqw">
+          <svg viewBox="0 0 24 24" style="stroke:#fff"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /frame -->
+
+<script>
+// ===== TIMING =====
+var DURS  = [7, 7, 7, 7.5, 7, 9.5];   // 45.0s total
+var OUT   = 0.40;
+var STARTS = (function(){ var a=[], s=0; DURS.forEach(function(d){ a.push(s); s+=d; }); return a; })();
+window.TOTAL = 45.0;
+window.COVER_T = 0.5;
+
+// ===== UTILS =====
+var clamp = function(x,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return Math.max(a,Math.min(b,x)); };
+var E = {
+  outCubic: function(x){ return 1-Math.pow(1-x,3); },
+  outBack:  function(x){ var s=1.5; return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2); },
+  inCubic:  function(x){ return x*x*x; }
+};
+var $  = function(id){ return document.getElementById(id); };
+
+// ===== SPLIT HEADLINES =====
+document.querySelectorAll('.h[data-split]').forEach(function(h){
+  var t0 = parseFloat(h.getAttribute('data-split'));
+  var words = h.textContent.trim().split(/\s+/);
+  h.innerHTML = '';
+  words.forEach(function(w,i){
+    var sp = document.createElement('span');
+    sp.className='w'; sp.textContent=w;
+    sp._a = { k:'up', s: t0 + i*0.075, d:0.55 };
+    h.appendChild(sp);
+    if(i<words.length-1) h.appendChild(document.createTextNode(' '));
+  });
+});
+
+// ===== GATHER ANIMATED ELEMENTS =====
+var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els = [];
+  sc.querySelectorAll('[data-a]').forEach(function(el){
+    var p = el.getAttribute('data-a').split(':');
+    el._a = { k:p[0], s:parseFloat(p[1]), d:parseFloat(p[2]) };
+    sc._els.push(el);
+  });
+  sc.querySelectorAll('.h .w').forEach(function(el){ sc._els.push(el); });
+  sc._glass = Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+});
+
+function applyAnim(el, t){
+  var a=el._a, p=clamp((t-a.s)/a.d), e=E.outCubic(p), b=E.outBack(p);
+  var o=clamp(p*2.2), x=0, y=0, s=1;
+  if(a.k==='pop'  ){ s=0.86+0.14*b; y=(1-e)*6; }
+  if(a.k==='up'   ){ y=(1-e)*7; }
+  if(a.k==='drop' ){ y=-(1-e)*5.5; s=0.94+0.06*b; }
+  if(a.k==='left' ){ x=-(1-e)*18; }
+  if(a.k==='right'){ x=(1-e)*17; }
+  el.style.opacity  = o;
+  el.style.transform= 'translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+// ===== BACKGROUND BLOBS =====
+(function(){
+  var defs=[
+    ['b1','rgba(0,80,145,0.88)',  132, -42, -44],
+    ['b2','rgba(249,115,22,0.72)',  96,  48,  60],
+    ['b3','rgba(220,38,38,0.62)',  118, -28, 118],
+    ['b4','rgba(13,148,136,0.46)',  72,  50, 108]
+  ];
+  defs.forEach(function(d){
+    var el=$( d[0] );
+    el.style.width=d[2]+'cqw'; el.style.height=d[2]+'cqw';
+    el.style.left=d[3]+'cqw';  el.style.top=d[4]+'cqw';
+    el.style.background='radial-gradient(closest-side,'+d[1]+' 0%,'+d[1]+' 36%,rgba(0,0,0,0) 100%)';
+  });
+})();
+function orbs(T){
+  $('b1').style.transform='translate('+(9*Math.sin(T*0.44)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.37)).toFixed(2)+'cqw)';
+  $('b2').style.transform='translate('+(-10*Math.sin(T*0.35+1.1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.40)).toFixed(2)+'cqw)';
+  $('b3').style.transform='translate('+(10*Math.cos(T*0.32)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.39+2.1)).toFixed(2)+'cqw)';
+  $('b4').style.transform='translate('+(-8*Math.cos(T*0.49+0.9)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.46)).toFixed(2)+'cqw)';
+}
+
+// ===== GRAIN CANVAS =====
+var gCtx = (function(){
+  var c=$('grain'); c.width=1080; c.height=1920; return c.getContext('2d');
+})();
+var gSeed = 1;
+function updateGrain(){
+  var img=gCtx.createImageData(1080,1920), d=img.data, s=gSeed;
+  for(var j=0;j<d.length;j+=4){
+    s=(s*1664525+1013904223)|0;
+    var v=s&0xFF; d[j]=d[j+1]=d[j+2]=v; d[j+3]=255;
+  }
+  gCtx.putImageData(img,0,0); gSeed++;
+}
+
+// ===== SCENE FUNCTIONS =====
+function fx_s1(t){
+  var ca1=$('ca1'), ca2=$('ca2');
+  if(ca1){ var p1=clamp((t-1.35)/0.32); ca1.style.opacity=p1; ca1.style.transform='scaleX('+p1.toFixed(3)+')'; }
+  if(ca2){ var p2=clamp((t-2.00)/0.32); ca2.style.opacity=p2; ca2.style.transform='scaleX('+p2.toFixed(3)+')'; }
+  var neg=$('n852');
+  if(neg && t>2.5){ var sc=1+Math.sin((t-2.5)*4.2)*0.022; neg.style.transform='scale('+sc.toFixed(4)+')'; }
+  cue(t,0.9,'glass_pop',0.5); cue(t,1.55,'glass_pop',0.5); cue(t,2.2,'impact',0.6); cue(t,3.1,'reveal_whoosh',0.5);
+}
+function fx_s2(t){
+  var maxH=22, r=537/852;
+  var bar1=$('bar1'),bar2=$('bar2');
+  if(bar1){
+    var h1=r*maxH*E.outCubic(clamp((t-0.9)/0.75));
+    bar1.setAttribute('height',h1.toFixed(2)); bar1.setAttribute('y',(34-h1).toFixed(2));
+    $('lbl1v').style.opacity=clamp((t-1.3)/0.4);
+  }
+  if(bar2){
+    var h2=maxH*E.outCubic(clamp((t-1.5)/0.75));
+    bar2.setAttribute('height',h2.toFixed(2)); bar2.setAttribute('y',(34-h2).toFixed(2));
+    $('lbl2v').style.opacity=clamp((t-1.9)/0.4);
+  }
+  var ctr=$('ctr852');
+  if(ctr){ var v=Math.round(852*E.outCubic(clamp((t-1.5)/1.2))); ctr.textContent='−'+v; }
+  cue(t,0.85,'whoosh',0.5); cue(t,1.5,'impact',0.55); cue(t,2.6,'tick',0.4);
+}
+function fx_s3(t){
+  cue(t,0.85,'whoosh',0.5); cue(t,1.45,'whoosh',0.4); cue(t,2.05,'whoosh',0.4); cue(t,2.65,'swoosh',0.4);
+}
+function fx_s4(t){
+  cue(t,0.85,'glass_pop',0.5); cue(t,1.55,'glass_pop',0.5); cue(t,2.25,'glass_pop',0.5);
+}
+function fx_s5(t){
+  cue(t,0.85,'tick',0.4); cue(t,1.15,'tick',0.4); cue(t,1.45,'tick',0.4); cue(t,1.75,'ding',0.5);
+}
+var CKS = Array.prototype.slice.call(document.querySelectorAll('.ck'));
+CKS.forEach(function(c){ c.style.strokeDasharray='1'; });
+function fx_s6(t){
+  CKS.forEach(function(c,i){
+    c.style.strokeDashoffset=(1-E.outCubic(clamp((t-(1.05+i*0.45))/0.38))).toFixed(4);
+  });
+  cue(t,1.05,'beep',0.5); cue(t,1.5,'beep',0.5); cue(t,1.95,'final_beep',0.6); cue(t,3.6,'pulse',0.5);
+}
+var FX=[fx_s1,fx_s2,fx_s3,fx_s4,fx_s5,fx_s6];
+
+// ===== AUDIO ENGINE =====
+var AC=null, UNLOCKED=false, FIRED={};
+function getAC(){ if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)(); return AC; }
+function tone(freq,dur,type,vol){
+  try{
+    var ac=getAC(),o=ac.createOscillator(),g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type=type||'sine'; o.frequency.value=freq;
+    var n=ac.currentTime;
+    g.gain.setValueAtTime(0,n);
+    g.gain.linearRampToValueAtTime(vol||0.4,n+0.015);
+    g.gain.exponentialRampToValueAtTime(0.001,n+dur);
+    o.start(n); o.stop(n+dur+0.01);
+  }catch(e){}
+}
+var SFX={
+  whoosh:        function(v){ tone(300,0.15,'sawtooth',(v||0.5)*0.3); },
+  tick:          function(v){ tone(1200,0.05,'square',v||0.4); },
+  beep:          function(v){ tone(880,0.10,'sine',v||0.5); },
+  final_beep:    function(v){ tone(1100,0.20,'sine',v||0.6); },
+  reveal_whoosh: function(v){ tone(500,0.25,'sawtooth',(v||0.5)*0.4); },
+  impact:        function(v){ tone(80,0.20,'sawtooth',v||0.65); },
+  swoosh:        function(v){ tone(200,0.12,'sine',(v||0.4)*0.5); },
+  glass_pop:     function(v){ tone(1800,0.08,'sine',v||0.3); },
+  ding:          function(v){ tone(2000,0.15,'sine',v||0.4); },
+  pulse:         function(v){ tone(440,0.10,'sine',v||0.5); }
+};
+document.addEventListener('click',function(){ if(!UNLOCKED){ UNLOCKED=true; getAC(); } },{once:true});
+function cue(t, t0, name, vol){
+  if(!UNLOCKED) return;
+  var key=name+'_'+Math.round(t0*10);
+  if(FIRED[key]||t<t0) return;
+  FIRED[key]=true;
+  if(SFX[name]) SFX[name](vol);
+}
+
+// ===== MASTER DRIVER =====
+window.setT = function(T){
+  orbs(T);
+  updateGrain();
+
+  // Which scene?
+  var i=0;
+  for(var k=0;k<STARTS.length;k++) if(T>=STARTS[k]-1e-6) i=k;
+  var t = T - STARTS[i], d = DURS[i];
+  var isLast = (i === DURS.length-1);
+
+  // Show current scene
+  scenes.forEach(function(sc,k){ sc.classList.toggle('on', k===i); });
+
+  var sc=scenes[i];
+  // Animate elements
+  sc._els.forEach(function(el){ applyAnim(el,t); });
+  // Scene-specific
+  FX[i](t);
+  // Glass sheen
+  sc._glass.forEach(function(g,gi){
+    var q=((t*0.44+gi*0.26)%1);
+    g.style.setProperty('--sw', (q<0.46?(-130+260*(q/0.46)):165).toFixed(1)+'%');
+  });
+  // Exit fade (NOT for last scene)
+  var inner=sc.querySelector('.inner');
+  if(!isLast){
+    var fadeP=clamp((t-(d-OUT))/OUT);
+    inner.style.opacity=1-E.inCubic(fadeP);
+    inner.style.transform='translateY('+(-2.2*E.inCubic(fadeP)).toFixed(3)+'cqw)';
+  } else {
+    inner.style.opacity='1';
+    inner.style.transform='none';
+  }
+  // Tag pill subtle float (applied after applyAnim resets transform each frame)
+  var pill=sc.querySelector('.pill');
+  if(pill && t > 0.8){
+    var base2=pill.style.transform||'';
+    pill.style.transform=base2+' translateY('+( Math.sin(T*1.9)*0.45 ).toFixed(3)+'cqw)';
+  }
+};
+
+setT(0.5);  // thumbnail frame
+</script>
+</body>
+</html>
