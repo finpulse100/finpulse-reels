@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080,height=1920">
+<title>Fin Pulse · RBI 2nd Rate Hike · Dec 3 2026 AM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#000f08;
+  --acc:#10b981;
+  --acc2:#059669;
+  --ink:#0f172a;
+}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Segoe UI',system-ui,sans-serif;}
+
+/* grain overlay */
+#grain{position:fixed;top:0;left:0;width:1080px;height:1920px;z-index:200;pointer-events:none;opacity:0.045;}
+
+/* blobs */
+.orb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;}
+#o1{width:70cqw;height:70cqw;background:rgba(16,185,129,0.88);top:-8cqw;right:-18cqw;}
+#o2{width:60cqw;height:60cqw;background:rgba(245,158,11,0.72);bottom:5cqw;left:-20cqw;}
+#o3{width:48cqw;height:48cqw;background:rgba(5,150,105,0.78);top:50%;left:30%;}
+#o4{width:36cqw;height:36cqw;background:rgba(99,102,241,0.62);bottom:25cqw;right:-8cqw;}
+
+/* container queries */
+.scene{
+  container-type:size;
+  position:absolute;inset:0;
+  display:none;
+  width:1080px;height:1920px;
+  z-index:10;
+}
+.scene.on{display:flex;}
+.inner{
+  position:relative;z-index:10;
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  padding:17cqw 11cqw 30cqw 6cqw;
+  gap:3.5cqw;
+}
+.tag-pill{
+  align-self:flex-start;
+  background:rgba(255,255,255,0.13);
+  border:1.5px solid rgba(255,255,255,0.28);
+  border-radius:10cqw;
+  padding:1.1cqw 3.4cqw;
+  font-size:4.6cqw;font-weight:800;
+  color:#fff;letter-spacing:0.04em;
+  backdrop-filter:blur(6px);
+}
+.hl{
+  font-size:9.4cqw;font-weight:900;color:#fff;
+  line-height:1.08;letter-spacing:-0.02em;
+}
+.hl span{color:var(--acc);}
+.sub{font-size:5.2cqw;font-weight:600;color:rgba(255,255,255,0.72);line-height:1.3;}
+
+/* glass cards */
+.glass{
+  background:rgba(255,255,255,0.88);
+  border:3px solid rgba(255,255,255,0.95);
+  border-radius:4cqw;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  --sw:0%;
+}
+.glass::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent calc(var(--sw) - 15%),rgba(255,255,255,0.55) var(--sw),transparent calc(var(--sw) + 15%));
+  pointer-events:none;border-radius:inherit;
+}
+
+/* Hook A elements */
+.alert-stamp{
+  align-self:center;
+  background:linear-gradient(135deg,#ef4444,#dc2626);
+  color:#fff;font-size:6.4cqw;font-weight:900;
+  letter-spacing:0.07em;
+  padding:2.2cqw 7cqw;
+  border-radius:2cqw;
+  box-shadow:0 0 6cqw 2cqw rgba(239,68,68,0.55),0 2cqw 8cqw rgba(0,0,0,0.6);
+  text-align:center;flex:none;
+}
+.stat-cards{display:flex;gap:3cqw;flex:none;}
+.stat-cards .card{
+  flex:1;padding:3.4cqw;gap:1.4cqw;
+  display:flex;flex-direction:column;align-items:center;
+}
+.stat-cards .card .lbl{font-size:3.4cqw;font-weight:700;color:rgba(15,23,42,0.6);text-align:center;}
+.stat-cards .card .val{font-size:7.2cqw;font-weight:900;color:var(--ink);text-align:center;line-height:1;}
+.stat-cards .card .val.em{color:var(--acc2);}
+.stat-cards .card .val.am{color:#d97706;}
+.stat-cards .card .val.sm{font-size:5.8cqw;}
+.digit-reveal{
+  text-align:center;font-size:12cqw;font-weight:900;
+  color:var(--acc);letter-spacing:-0.03em;
+  flex:none;line-height:1;
+}
+.countdown-row{display:flex;align-items:center;justify-content:center;gap:5cqw;flex:none;}
+.cd-lbl{font-size:4.8cqw;font-weight:700;color:rgba(255,255,255,0.8);}
+.answer-line{
+  font-size:6.6cqw;font-weight:900;color:#fff;
+  text-align:center;line-height:1.1;flex:none;
+}
+
+/* S2 bar chart */
+.bar-chart-wrap{flex:1;display:flex;flex-direction:column;gap:2.4cqw;justify-content:center;}
+.bar-row{display:flex;align-items:center;gap:2.4cqw;}
+.bar-label{font-size:4.1cqw;font-weight:700;color:rgba(255,255,255,0.88);width:28cqw;flex:none;text-align:right;}
+.bar-track{flex:1;height:7cqw;background:rgba(255,255,255,0.1);border-radius:2cqw;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2cqw;width:0%;transition:none;}
+.bar-fill.em{background:linear-gradient(90deg,#059669,#10b981);}
+.bar-fill.am{background:linear-gradient(90deg,#d97706,#f59e0b);}
+.bar-fill.te{background:linear-gradient(90deg,#0d9488,#14b8a6);}
+.bar-fill.in{background:linear-gradient(90deg,#4f46e5,#6366f1);}
+.bar-fill.sl{background:linear-gradient(90deg,#64748b,#94a3b8);}
+.bar-pct{font-size:4.1cqw;font-weight:800;color:#fff;width:10cqw;flex:none;}
+
+/* fact cards for S3 */
+.fact-cards{display:flex;flex-direction:column;gap:3cqw;flex:1;}
+.fact-card{padding:4cqw 4.5cqw;position:relative;}
+.fact-card .fc-tag{font-size:3.2cqw;font-weight:700;color:var(--acc2);letter-spacing:0.05em;margin-bottom:1.2cqw;}
+.fact-card .fc-main{font-size:5.4cqw;font-weight:900;color:var(--ink);line-height:1.1;}
+.fact-card .fc-sub{font-size:3.8cqw;font-weight:600;color:rgba(15,23,42,0.6);margin-top:0.8cqw;}
+
+/* EMI cards for S4 */
+.emi-cards{display:flex;flex-direction:column;gap:2.8cqw;flex:1;}
+.emi-card{padding:3.6cqw 4.5cqw;display:flex;justify-content:space-between;align-items:center;position:relative;}
+.emi-card .ec-left .ec-title{font-size:5cqw;font-weight:800;color:var(--ink);}
+.emi-card .ec-left .ec-sub{font-size:3.4cqw;font-weight:600;color:rgba(15,23,42,0.55);}
+.emi-card .ec-right{text-align:right;}
+.emi-card .ec-right .ec-delta{font-size:7cqw;font-weight:900;color:#ef4444;line-height:1;}
+.emi-card .ec-right .ec-unit{font-size:3.2cqw;font-weight:700;color:rgba(15,23,42,0.5);}
+
+/* action cards for S5 */
+.action-cards{display:flex;flex-direction:column;gap:3cqw;flex:1;}
+.action-card{padding:4cqw 4.5cqw;display:flex;gap:3cqw;align-items:flex-start;position:relative;}
+.action-card .ac-icon{font-size:6cqw;flex:none;line-height:1;}
+.action-card .ac-text .ac-title{font-size:5cqw;font-weight:800;color:var(--ink);}
+.action-card .ac-text .ac-sub{font-size:3.6cqw;font-weight:600;color:rgba(15,23,42,0.6);margin-top:0.6cqw;}
+
+/* CTA / S6 */
+.checklist{display:flex;flex-direction:column;gap:3.5cqw;flex:1;}
+.ck-row{display:flex;gap:3.5cqw;align-items:flex-start;}
+.ck-box{flex:none;width:7cqw;height:7cqw;}
+.ck-box svg{width:100%;height:100%;}
+.ck-text{font-size:5.2cqw;font-weight:700;color:#fff;line-height:1.2;}
+.follow-card{
+  flex:none;padding:4.5cqw 5cqw;
+  display:flex;gap:4cqw;align-items:center;
+  position:relative;
+}
+.follow-ic{
+  width:14cqw;height:14cqw;
+  background:linear-gradient(135deg,#059669,#10b981);
+  border-radius:3.5cqw;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+}
+.follow-text b{display:block;font-size:5.4cqw;font-weight:900;color:var(--ink);}
+.follow-text span{font-size:3.8cqw;font-weight:600;color:rgba(15,23,42,0.6);}
+
+/* handle */
+.handle{
+  position:absolute;bottom:5.8cqw;right:5.5cqw;
+  z-index:50;font-size:3.3cqw;font-weight:800;
+  color:rgba(255,255,255,0.68);
+  letter-spacing:0.03em;
+}
+</style>
+</head>
+<body>
+<canvas id="grain" width="1080" height="1920"></canvas>
+<div class="orb" id="o1"></div>
+<div class="orb" id="o2"></div>
+<div class="orb" id="o3"></div>
+<div class="orb" id="o4"></div>
+
+<!-- Scene 1: Hook A — ALERT + stat cards + countdown + digit reveal -->
+<div class="scene" id="sc1">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">🚨 BREAKING</div>
+  <div class="alert-stamp" id="stamp">⚠ RBI ALERT</div>
+  <div class="stat-cards">
+    <div class="glass card" data-a="pop:0.5:0.6">
+      <div class="lbl">NOV CPI</div>
+      <div class="val em" id="ctr1">0.00%</div>
+    </div>
+    <div class="glass card" data-a="pop:0.7:0.6">
+      <div class="lbl">REPO NOW</div>
+      <div class="val am" id="ctr2">0.00%</div>
+    </div>
+    <div class="glass card" data-a="pop:0.9:0.6">
+      <div class="lbl">D-DAY</div>
+      <div class="val sm" id="ctr3">--</div>
+    </div>
+  </div>
+  <div class="countdown-row">
+    <svg width="120" height="120" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"/>
+      <circle id="cdArc" cx="18" cy="18" r="15.5" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="0" transform="rotate(-90 18 18)"/>
+    </svg>
+    <div style="text-align:center;">
+      <div id="cdNum" style="font-size:12cqw;font-weight:900;color:#fff;line-height:1;">5</div>
+      <div class="cd-lbl">DAYS TO HIKE</div>
+    </div>
+  </div>
+  <div class="digit-reveal" id="digReveal" style="opacity:0;transform:scale(0.5);">5.75%</div>
+  <div class="answer-line" id="ansLine" style="opacity:0;">Your EMI is going up.</div>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<!-- Scene 2: What's driving CPI — bar chart -->
+<div class="scene" id="sc2">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">CPI BREAKDOWN</div>
+  <div class="hl" data-a="up:0.3:0.6">Food drove<br><span>51% of inflation</span></div>
+  <div class="sub" data-a="up:0.5:0.6">What's pushing CPI above RBI's 6% limit?</div>
+  <div class="bar-chart-wrap">
+    <div class="bar-row" data-a="left:0.6:0.5">
+      <div class="bar-label">Vegetables</div>
+      <div class="bar-track"><div class="bar-fill em" id="b_tex"></div></div>
+      <div class="bar-pct">88%</div>
+    </div>
+    <div class="bar-row" data-a="left:0.8:0.5">
+      <div class="bar-label">Pulses</div>
+      <div class="bar-track"><div class="bar-fill am" id="b_gem"></div></div>
+      <div class="bar-pct">72%</div>
+    </div>
+    <div class="bar-row" data-a="left:1.0:0.5">
+      <div class="bar-label">Cereals</div>
+      <div class="bar-track"><div class="bar-fill te" id="b_che"></div></div>
+      <div class="bar-pct">55%</div>
+    </div>
+    <div class="bar-row" data-a="left:1.2:0.5">
+      <div class="bar-label">Fruits</div>
+      <div class="bar-track"><div class="bar-fill in" id="b_pha"></div></div>
+      <div class="bar-pct">32%</div>
+    </div>
+    <div class="bar-row" data-a="left:1.4:0.5">
+      <div class="bar-label">Dairy</div>
+      <div class="bar-track"><div class="bar-fill sl" id="b_ele"></div></div>
+      <div class="bar-pct">28%</div>
+    </div>
+  </div>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<!-- Scene 3: Timeline of rate hikes -->
+<div class="scene" id="sc3">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">TIMELINE</div>
+  <div class="hl" data-a="up:0.3:0.6">Two hikes.<br><span>Four years.</span></div>
+  <div class="fact-cards">
+    <div class="glass fact-card" data-a="pop:0.6:0.65">
+      <div class="fc-tag">OCT 7, 2026</div>
+      <div class="fc-main">First hike in 4 years</div>
+      <div class="fc-sub">Repo 5.25% → 5.50% · Shocked markets</div>
+    </div>
+    <div class="glass fact-card" data-a="pop:1.0:0.65">
+      <div class="fc-tag">NOV 2026</div>
+      <div class="fc-main">CPI hit 6.09%</div>
+      <div class="fc-sub">Above RBI's 6% upper band · Food prices +8.4% YoY</div>
+    </div>
+    <div class="glass fact-card" data-a="pop:1.4:0.65">
+      <div class="fc-tag">DEC 4, 2026</div>
+      <div class="fc-main">90% economists: hike</div>
+      <div class="fc-sub">Expected 5.50% → 5.75% · 2nd consecutive raise</div>
+    </div>
+  </div>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<!-- Scene 4: EMI Impact with disclaimer -->
+<div class="scene" id="sc4">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">EMI IMPACT</div>
+  <div class="hl" data-a="up:0.3:0.6">What it costs<br><span>your wallet</span></div>
+  <div class="emi-cards">
+    <div class="glass emi-card" data-a="pop:0.6:0.65">
+      <div class="ec-left">
+        <div class="ec-title">Home Loan ₹50L</div>
+        <div class="ec-sub">20-yr · floating rate</div>
+      </div>
+      <div class="ec-right">
+        <div class="ec-delta">+₹800</div>
+        <div class="ec-unit">per month</div>
+      </div>
+    </div>
+    <div class="glass emi-card" data-a="pop:1.0:0.65">
+      <div class="ec-left">
+        <div class="ec-title">Home Loan ₹30L</div>
+        <div class="ec-sub">15-yr · floating rate</div>
+      </div>
+      <div class="ec-right">
+        <div class="ec-delta">+₹470</div>
+        <div class="ec-unit">per month</div>
+      </div>
+    </div>
+    <div class="glass emi-card" data-a="pop:1.4:0.65">
+      <div class="ec-left">
+        <div class="ec-title">Car Loan ₹10L</div>
+        <div class="ec-sub">5-yr · floating rate</div>
+      </div>
+      <div class="ec-right">
+        <div class="ec-delta">+₹130</div>
+        <div class="ec-unit">per month</div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:3.3cqw;font-weight:700;color:rgba(255,255,255,0.52);margin:0;flex:none;">Educational content only. Do your own research.</p>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<!-- Scene 5: Who's affected? -->
+<div class="scene" id="sc5">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">WHO'S AFFECTED</div>
+  <div class="hl" data-a="up:0.3:0.6">Know your<br><span>loan type</span></div>
+  <div class="action-cards">
+    <div class="glass action-card" data-a="pop:0.7:0.65">
+      <div class="ac-icon">📈</div>
+      <div class="ac-text">
+        <div class="ac-title">Floating-rate loans</div>
+        <div class="ac-sub">EMI auto-adjusts upward within 1–3 months of RBI hike</div>
+      </div>
+    </div>
+    <div class="glass action-card" data-a="pop:1.1:0.65">
+      <div class="ac-icon">🔒</div>
+      <div class="ac-text">
+        <div class="ac-title">Fixed-rate loans</div>
+        <div class="ac-sub">EMI protected until reset date — typically every 3–5 years</div>
+      </div>
+    </div>
+    <div class="glass action-card" data-a="pop:1.5:0.65">
+      <div class="ac-icon">🏦</div>
+      <div class="ac-text">
+        <div class="ac-title">New borrowers</div>
+        <div class="ac-sub">All new loans priced at 5.75%+ base from Dec 5 onwards</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<!-- Scene 6: CTA checklist + follow -->
+<div class="scene" id="sc6">
+<div class="inner">
+  <div class="tag-pill" data-a="drop:0:0.5">YOUR CHECKLIST</div>
+  <div class="hl" data-a="up:0.3:0.6">Before Friday.<br><span>Know this.</span></div>
+  <div class="checklist">
+    <div class="ck-row" data-a="left:1.2:0.5">
+      <div class="ck-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path class="ck" d="M7 12 l3.5 3.5 l6.5-7" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></div>
+      <div class="ck-text">Check if your home loan is floating rate</div>
+    </div>
+    <div class="ck-row" data-a="left:1.65:0.5">
+      <div class="ck-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path class="ck" d="M7 12 l3.5 3.5 l6.5-7" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></div>
+      <div class="ck-text">Ask your bank: when does the new rate apply?</div>
+    </div>
+    <div class="ck-row" data-a="left:2.1:0.5">
+      <div class="ck-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path class="ck" d="M7 12 l3.5 3.5 l6.5-7" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg></div>
+      <div class="ck-text">Budget for the extra EMI from Jan 2027</div>
+    </div>
+  </div>
+  <div class="glass follow-card" data-a="pop:3.5:0.65">
+    <div class="follow-ic">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+    </div>
+    <div class="follow-text">
+      <b>Follow @finpulsemarkets</b>
+      <span>Market moves in 45 seconds</span>
+    </div>
+  </div>
+</div>
+<div class="handle">@finpulsemarkets</div>
+</div>
+
+<script>
+var DURS=[7,7,7,7.5,7,9.5];
+var STARTS=[0];
+for(var i=1;i<DURS.length;i++) STARTS.push(STARTS[i-1]+DURS[i-1]);
+var OUT=0.4;
+
+function $(id){return document.getElementById(id);}
+function clamp(x){return Math.max(0,Math.min(1,x));}
+var E={
+  outCubic:function(t){return 1-Math.pow(1-t,3);},
+  outBack:function(t){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);},
+  inCubic:function(t){return t*t*t;}
+};
+
+// Audio engine — 10 SFX stubs, Web Audio cued lazily after first tap
+var CTX=null,SFX_CUED={},SFX_DATA={
+  whoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  tick:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  beep:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  final_beep:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  reveal_whoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  impact:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  swoosh:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  glass_pop:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  ding:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=",
+  pulse:"UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+};
+function initAudio(){if(CTX)return;try{CTX=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function cue(t,k,g){
+  if(!CTX)return;
+  var key=k+'_'+Math.floor(t*10);
+  if(SFX_CUED[key])return;
+  SFX_CUED[key]=true;
+  if(!SFX_DATA[k])return;
+  try{
+    var b=atob(SFX_DATA[k]),arr=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++)arr[i]=b.charCodeAt(i);
+    CTX.decodeAudioData(arr.buffer,function(buf){
+      var src=CTX.createBufferSource(),gain=CTX.createGain();
+      src.buffer=buf;gain.gain.value=g||1;
+      src.connect(gain);gain.connect(CTX.destination);
+      src.start();
+    });
+  }catch(e){}
+}
+document.addEventListener('click',initAudio,{once:true});
+
+// Grain canvas — LCG noise for RULE 4 bitrate entropy
+var grainCtx=$('grain').getContext('2d');
+var lcgSeed=42;
+function lcg(){lcgSeed=(1664525*lcgSeed+1013904223)&0xffffffff;return(lcgSeed>>>0)/0xffffffff;}
+function drawGrain(T){
+  lcgSeed=Math.floor(T*30)*6364136+1;
+  if(lcgSeed<=0)lcgSeed+=2147483646;
+  var id=grainCtx.createImageData(1080,1920);
+  var d=id.data;
+  for(var i=0;i<d.length;i+=4){var v=Math.floor(lcg()*255);d[i]=d[i+1]=d[i+2]=v;d[i+3]=12;}
+  grainCtx.putImageData(id,0,0);
+}
+
+// Blobs / orbs
+function orbs(T){
+  var s=Math.sin,c=Math.cos;
+  $('o1').style.transform='translate('+(s(T*0.31)*3).toFixed(2)+'cqw,'+(c(T*0.27)*4).toFixed(2)+'cqw)';
+  $('o2').style.transform='translate('+(c(T*0.22)*5).toFixed(2)+'cqw,'+(s(T*0.19)*3).toFixed(2)+'cqw)';
+  $('o3').style.transform='translate('+(s(T*0.17)*4).toFixed(2)+'cqw,'+(c(T*0.23)*3).toFixed(2)+'cqw)';
+  $('o4').style.transform='translate('+(c(T*0.29)*3).toFixed(2)+'cqw,'+(s(T*0.25)*5).toFixed(2)+'cqw)';
+}
+
+// Scene setup
+var scenes=Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els=Array.prototype.slice.call(sc.querySelectorAll('[data-a]'));
+  sc._glass=Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+  sc._els.forEach(function(el){
+    var parts=el.dataset.a.split(':');
+    el._a={k:parts[0],s:parseFloat(parts[1]),d:parseFloat(parts[2])};
+    el.style.opacity='0';
+  });
+});
+
+function applyAnim(el,t){
+  var a=el._a,p=clamp((t-a.s)/a.d),e=E.outCubic(p),b=E.outBack(p),o=clamp(p*2),x=0,y=0,s=1;
+  if(a.k==='pop'){s=0.86+0.14*b;y=(1-e)*6;}
+  else if(a.k==='up'){y=(1-e)*7;}
+  else if(a.k==='drop'){y=-(1-e)*6;s=0.94+0.06*b;}
+  else if(a.k==='left'){x=-(1-e)*18;}
+  else if(a.k==='right'){x=(1-e)*18;}
+  el.style.opacity=o;
+  el.style.transform='translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+// --- S1: Hook A ---
+function s1(t){
+  // Alert stamp snap-in
+  var sp=clamp((t-0.1)/0.35),ss=0.3+1.7*E.outBack(sp),rot=(1-E.outCubic(clamp((t-0.1)/0.2)))*-9;
+  $('stamp').style.transform='scale('+Math.min(ss,1.9).toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+  $('stamp').style.opacity=clamp(sp*3);
+  if(t>0.1&&t<0.45) cue(t,'whoosh',2.3);
+  // Stat card counters
+  var c1=Math.round(609*E.outCubic(clamp((t-0.9)/0.8)));
+  $('ctr1').textContent=(c1/100).toFixed(2)+'%';
+  var c2=Math.round(550*E.outCubic(clamp((t-1.1)/0.6)));
+  $('ctr2').textContent=(c2/100).toFixed(2)+'%';
+  if(E.outCubic(clamp((t-1.3)/0.4))>0.5) $('ctr3').textContent='DEC 4'; else $('ctr3').textContent='--';
+  if(t>1.1&&t<1.4) cue(t,'tick',1.3);
+  // Countdown 5→1
+  var cdProg=clamp((t-2.0)/4.6),num=Math.max(1,5-Math.floor(cdProg*4.6)),arc=97.4*(1-cdProg);
+  $('cdNum').textContent=num;
+  $('cdArc').setAttribute('stroke-dashoffset',arc.toFixed(1));
+  $('cdArc').setAttribute('stroke',num<=2?'#ef4444':'#f59e0b');
+  if(t>2.0&&t<2.3) cue(t,'beep',1.0);
+  if(t>5.5&&t<5.8) cue(t,'final_beep',1.2);
+  // Digit reveal
+  var drP=clamp((t-5.5)/0.6);
+  $('digReveal').style.opacity=E.outCubic(drP);
+  $('digReveal').style.transform='scale('+(0.5+0.5*E.outBack(drP)).toFixed(3)+')';
+  if(t>5.5&&t<5.8) cue(t,'reveal_whoosh',2.0);
+  // Answer line
+  $('ansLine').style.opacity=E.outCubic(clamp((t-6.2)/0.5));
+}
+
+// --- S2: Bar chart ---
+var bars=[
+  {id:'b_tex',target:88,start:0.8,dur:0.7},
+  {id:'b_gem',target:72,start:1.0,dur:0.7},
+  {id:'b_che',target:55,start:1.2,dur:0.7},
+  {id:'b_pha',target:32,start:1.6,dur:0.6},
+  {id:'b_ele',target:28,start:1.9,dur:0.6}
+];
+function s2(t){
+  bars.forEach(function(b){
+    $(b.id).style.width=(b.target*E.outCubic(clamp((t-b.start)/b.dur))).toFixed(1)+'%';
+  });
+  if(t>0.8&&t<1.1) cue(t,'swoosh',1.1);
+}
+
+// --- S3 ---
+function s3(t){
+  if(t>1.0&&t<1.3) cue(t,'glass_pop',1.0);
+}
+
+// --- S4 ---
+function s4(t){
+  if(t>0.8&&t<1.1) cue(t,'glass_pop',1.0);
+  if(t>1.4&&t<1.7) cue(t,'ding',1.2);
+  if(t>2.0&&t<2.3) cue(t,'ding',1.2);
+}
+
+// --- S5 ---
+function s5(t){
+  if(t>0.9&&t<1.2) cue(t,'glass_pop',1.0);
+}
+
+// --- S6: CTA with isLast guard ---
+var cks=Array.prototype.slice.call(document.querySelectorAll('.ck'));
+cks.forEach(function(c){c.style.strokeDasharray='1';c.style.strokeDashoffset='1';});
+function s6(t){
+  cks.forEach(function(c,i){c.style.strokeDashoffset=1-E.outCubic(clamp((t-(1.45+i*0.45))/0.35));});
+  if(t>1.2&&t<1.5) cue(t,'ding',1.5);
+  if(t>1.65&&t<1.95) cue(t,'ding',1.5);
+  if(t>2.1&&t<2.4) cue(t,'pulse',1.3);
+}
+
+var FX=[s1,s2,s3,s4,s5,s6];
+
+window.setT=function(T){
+  drawGrain(T);
+  orbs(T);
+  var i=0;for(var k=0;k<STARTS.length;k++)if(T>=STARTS[k]-1e-6)i=k;
+  var t=T-STARTS[i],d=DURS[i],isLast=(i===scenes.length-1);
+  scenes.forEach(function(sc,k){sc.classList.toggle('on',k===i);});
+  var sc=scenes[i];
+  sc._els.forEach(function(el){applyAnim(el,t);});
+  FX[i](t);
+  sc._glass.forEach(function(g,gi){
+    var q=((t*0.45+gi*0.27)%1);
+    g.style.setProperty('--sw',(q<0.45?(-130+260*(q/0.45)):160).toFixed(1)+'%');
+  });
+  var inner=sc.querySelector('.inner');
+  if(!isLast){
+    var o=clamp((t-(d-OUT))/OUT);
+    inner.style.opacity=1-E.inCubic(o);
+    inner.style.transform='translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+  } else {
+    inner.style.opacity='1';
+    inner.style.transform='none';
+  }
+  var pill=sc.querySelector('.tag-pill');
+  if(pill){var base=pill.style.transform||'';pill.style.transform=base+' translateY('+(Math.sin(T*2)*0.5).toFixed(3)+'cqw)';}
+};
+setT(0.5);
+</script>
+</body>
+</html>
