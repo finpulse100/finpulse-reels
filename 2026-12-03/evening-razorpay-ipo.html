@@ -1,0 +1,601 @@
+<!doctype html>
+<!--
+  FIN PULSE · Evening Reel · 2026-12-03
+  Story: Razorpay DRHP filed today — ₹77 Cr cyber losses, RBI dispute, still at a loss
+  Hook B (Evening): "Rally then Slam" — big IPO excitement, then red flag reveal
+  Palette: Deep indigo #070015
+  Music: nastelbom-soft-corporate-485896.mp3
+  DURS: [7, 7, 7, 7.5, 7, 9.5] = 45.0s
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Razorpay IPO Alert</title>
+<style>
+  :root {
+    --bg: #070015;
+    --ink: #0d0030;
+    --ink-dim: rgba(13,0,48,0.78);
+    --chip-bg: #1e0050;
+    --chip-ink: #c4b5fd;
+    --accent: #f59e0b;
+    --accent2: #ef4444;
+    --font: 'Inter','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+  .frame{position:relative;width:1080px;height:1920px;container-type:inline-size;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+  .blob{position:absolute;border-radius:50%;will-change:transform}
+  .scene{position:absolute;inset:0;display:none}
+  .scene.on{display:block}
+  .inner{position:absolute;inset:0;padding:17cqw 11cqw 30cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw;min-width:0}
+  .handle{position:absolute;bottom:5.5cqw;right:4.5cqw;font-size:3.3cqw;font-weight:800;color:rgba(255,255,255,0.72);letter-spacing:0.01em;z-index:10;text-shadow:0 1px 4px rgba(0,0,0,0.6)}
+
+  /* Tag pill */
+  .tag-pill{position:relative;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:2.6cqw;padding:2.4cqw 6.4cqw;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,0.80),rgba(255,255,255,0.50));backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1.5px solid rgba(255,255,255,0.90);box-shadow:0 2cqw 6cqw rgba(0,0,0,0.45),inset 0 0.5cqw 1cqw rgba(255,255,255,0.95);color:var(--ink);font-size:4.6cqw;font-weight:800;line-height:1.2;white-space:nowrap;flex:none}
+  .tag-pill::before{content:"";position:absolute;inset:1cqw;border-radius:999px;border:1px solid rgba(255,255,255,0.75);pointer-events:none}
+  .dot{position:relative;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#ef4444}
+  .dot.g{background:#10b981}
+
+  /* Headline */
+  .h{margin:0;text-align:center;color:#fff;font-size:8.8cqw;font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-wrap:balance;flex:none;text-shadow:0 0.6cqw 2.4cqw rgba(0,0,0,0.5)}
+  .h .w{display:inline-block}
+
+  /* Glass cards */
+  .frame .glass{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);border:3px solid rgba(255,255,255,0.95);border-radius:4cqw;box-shadow:0 2cqw 7cqw rgba(0,0,0,0.5)}
+  .frame .glass.dim{background:rgba(255,255,255,0.40)}
+  .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.5) 50%,transparent 62%);transform:translateX(var(--sw,-130%))}
+
+  /* Glass red variant */
+  .frame .glass.warn{background:rgba(255,235,235,0.90);border-color:rgba(239,68,68,0.60)}
+
+  .card{padding:4.2cqw;display:flex;flex-direction:column;gap:2.4cqw;min-width:0;flex:none}
+  .lab{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim)}
+  .val{margin:0;font-weight:800;letter-spacing:-0.02em;line-height:1.05;color:var(--ink)}
+  .big{font-size:7.4cqw}
+  .mid{font-size:5.6cqw}
+  .sub{margin:0;font-size:3.6cqw;font-weight:700;line-height:1.2;color:var(--ink-dim)}
+  .svg{width:100%;height:auto;display:block;flex:none}
+  .svg text{font-family:var(--font);font-weight:700;fill:var(--ink-dim)}
+
+  /* Row chips */
+  .ic{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center}
+  .ic svg{width:56%;height:56%;stroke:var(--chip-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ic.red{background:rgba(239,68,68,0.15)}
+  .ic.red svg{stroke:#ef4444}
+  .row-chip{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.6cqw;flex:none}
+  .row-chip .ic{width:8.6cqw;height:8.6cqw}
+  .row-chip span.t{font-size:4.3cqw;font-weight:800;line-height:1.15;color:var(--ink)}
+  .row-chip span.t .red-t{color:#dc2626}
+
+  /* 2x2 grid */
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;flex:none}
+  .pillar{padding:3cqw 3.4cqw;align-items:flex-start;gap:2cqw}
+  .pillar .val{font-size:5.4cqw}
+  .pillar .ic{width:8.6cqw;height:8.6cqw}
+
+  /* Tick marks */
+  .tick{display:flex;align-items:center;gap:3cqw}
+  .tick span.t{font-size:4.4cqw;font-weight:800;line-height:1.15;color:var(--ink)}
+  .tick .ic{width:8cqw;height:8cqw;background:rgba(16,185,129,0.15)}
+  .tick .ic svg{stroke:#10b981}
+
+  /* Follow card */
+  .follow-card{background:#0d0030;border:2px solid rgba(196,181,253,0.4);border-radius:4cqw;padding:4cqw;display:flex;align-items:center;gap:3.6cqw;flex:none}
+  .follow-av{width:11cqw;height:11cqw;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#f59e0b);display:grid;place-items:center;font-size:4.4cqw;font-weight:800;color:#fff;flex:none}
+  .follow-info b{display:block;font-size:4.4cqw;font-weight:800;color:#e5d5ff;line-height:1.1}
+  .follow-info span{display:block;font-size:3.4cqw;font-weight:700;color:rgba(229,213,255,0.65)}
+  .follow-btn{margin-left:auto;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:3.6cqw;font-weight:800;padding:1.8cqw 4cqw;border-radius:999px;flex:none}
+
+  /* Scene-specific gaps */
+  #s1 .inner{gap:4cqw}
+  #s1 .h{font-size:9.2cqw}
+  #s2 .inner{gap:3.8cqw}
+  #s3 .inner{gap:3cqw}
+  #s3 .row-chip{padding:2cqw 3.6cqw}
+  #s4 .inner{gap:3.2cqw}
+  #s5 .inner{gap:4cqw}
+  #s6 .inner{gap:4.4cqw}
+  #s6 .card.tk{padding:4.6cqw}
+
+  /* S1 big IPO number */
+  .ipo-big{font-size:12cqw;font-weight:800;letter-spacing:-0.03em;color:#f59e0b;text-align:center;line-height:1;text-shadow:0 0 3cqw rgba(245,158,11,0.5)}
+
+  /* Red flag banner */
+  .red-banner{background:rgba(239,68,68,0.12);border:2.5px solid rgba(239,68,68,0.55);border-radius:3.5cqw;padding:3cqw 4cqw;display:flex;align-items:center;gap:3cqw;flex:none}
+  .red-banner .icon{width:9cqw;height:9cqw;border-radius:50%;background:rgba(239,68,68,0.20);display:grid;place-items:center;flex:none}
+  .red-banner .icon svg{width:55%;height:55%;stroke:#ef4444;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .red-banner span{font-size:4.1cqw;font-weight:800;line-height:1.2;color:var(--ink)}
+  .red-banner span .num{color:#dc2626;font-size:4.6cqw}
+
+  /* S1 mini chips row */
+  .s1-chips{display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center;flex:none}
+  .s1-chips .c{background:rgba(239,68,68,0.15);border:1.5px solid rgba(239,68,68,0.40);border-radius:999px;padding:1.4cqw 3.4cqw;font-size:3.5cqw;font-weight:800;color:#dc2626;white-space:nowrap}
+
+  /* Source line */
+  .src{font-size:3.1cqw;font-weight:700;color:rgba(255,255,255,0.45);text-align:center;line-height:1.3;flex:none}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div class="blob" id="b4"></div>
+
+  <!-- ═══════════════════ S1 · HOOK B — RALLY THEN SLAM ═══════════════════ -->
+  <section class="scene" id="s1">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>RAZORPAY IPO</div>
+      <h2 class="h" data-split="0.35">India's biggest fintech just filed for IPO</h2>
+      <!-- Big IPO number card -->
+      <div class="glass card" id="s1card" data-a="pop:0.9:0.75" style="align-items:center;padding:3cqw 4cqw;gap:1.4cqw">
+        <p class="lab" style="text-align:center">Fresh issue size · Dec 3, 2026</p>
+        <p class="ipo-big" id="iponum">₹2,700 Cr</p>
+        <p class="sub" style="text-align:center">Updated DRHP filed with SEBI · 5 lead banks</p>
+      </div>
+      <!-- Red flag slam cards -->
+      <div class="red-banner" id="rf1" data-a="pop:2.2:0.65">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+        <span><span class="num">₹77 Cr</span> lost to hackers · Oct–Nov 2026</span>
+      </div>
+      <div class="red-banner" id="rf2" data-a="pop:3.1:0.65">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+        <span>RBI net worth gap: <span class="num">₹546 Cr</span> dispute</span>
+      </div>
+      <div class="s1-chips" id="s1chips" data-a="up:4.1:0.6">
+        <span class="c">Still losing ₹391 Cr/yr</span>
+        <span class="c">Tiger Global cashing out</span>
+        <span class="c">Here's what the papers say →</span>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══════════════════ S2 · IPO STRUCTURE ═══════════════════ -->
+  <section class="scene" id="s2">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot g"></i>THE DEAL</div>
+      <h2 class="h" data-split="0.35">Razorpay · India's payment giant</h2>
+      <div class="glass card" data-a="pop:0.9:0.75">
+        <p class="lab">Company</p>
+        <p class="val mid">Razorpay Software Pvt Ltd</p>
+        <p class="sub">India B2B payments · UPI · POS · payroll</p>
+      </div>
+      <div class="grid2">
+        <div class="glass card pillar" data-a="pop:1.8:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <p class="lab">Fresh issue</p>
+          <p class="val" style="font-size:5.1cqw">₹2,700 Cr</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:2.05:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          <p class="lab">FY26 Revenue</p>
+          <p class="val" style="font-size:5.1cqw">₹4,400 Cr</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:2.3:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+          <p class="lab">OFS sellers</p>
+          <p class="val" style="font-size:4.4cqw">Tiger Global +5</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:2.55:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <p class="lab">Lead managers</p>
+          <p class="val" style="font-size:3.9cqw">Axis · Citi · JPM</p>
+        </div>
+      </div>
+      <!-- Revenue bar chart -->
+      <div class="glass card" data-a="pop:3.2:0.6" style="padding:3cqw">
+        <svg class="svg" viewBox="0 0 100 36">
+          <defs>
+            <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity="0.6"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient>
+            <clipPath id="cl1"><rect id="clr1" x="0" y="0" width="0" height="36"/></clipPath>
+          </defs>
+          <!-- Bars: FY25 ₹3,763Cr, FY26 ₹4,400Cr, H1FY27 ₹2,408Cr (annualised ~₹4,816Cr) -->
+          <rect id="bar1" x="10" y="36" width="14" height="0" fill="#4f46e5" fill-opacity="0.7" rx="1"/>
+          <rect id="bar2" x="30" y="36" width="14" height="0" fill="#4f46e5" rx="1"/>
+          <rect id="bar3" x="50" y="36" width="14" height="0" fill="#f59e0b" rx="1"/>
+          <line x1="4" y1="29" x2="96" y2="29" stroke="rgba(13,0,48,0.25)" stroke-width="0.5"/>
+          <text x="17" y="34" font-size="3.2" text-anchor="middle" fill="rgba(13,0,48,0.6)">FY25</text>
+          <text x="37" y="34" font-size="3.2" text-anchor="middle" fill="rgba(13,0,48,0.6)">FY26</text>
+          <text x="57" y="34" font-size="3.2" text-anchor="middle" fill="rgba(13,0,48,0.6)">H1 FY27</text>
+          <text id="v1" x="17" y="11" font-size="3" text-anchor="middle" fill="rgba(13,0,48,0.7)" opacity="0">₹3,763Cr</text>
+          <text id="v2" x="37" y="8" font-size="3" text-anchor="middle" fill="rgba(13,0,48,0.7)" opacity="0">₹4,400Cr</text>
+          <text id="v3" x="57" y="10" font-size="3" text-anchor="middle" fill="rgba(13,0,48,0.6)" opacity="0">₹2,408Cr</text>
+          <text x="80" y="13" font-size="3" fill="#f59e0b" font-weight="700" opacity="0" id="grwl">+16.9% YoY</text>
+        </svg>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══════════════════ S3 · RED FLAGS ═══════════════════ -->
+  <section class="scene" id="s3">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>THE RED FLAGS</div>
+      <h2 class="h" data-split="0.35">What bulls must know first</h2>
+      <!-- Red flag 1: Cyber hack -->
+      <div class="glass warn row-chip" data-a="right:1.0:0.65">
+        <span class="ic red"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+        <div style="display:flex;flex-direction:column;gap:1cqw">
+          <span class="t"><span class="red-t">₹77 Cr stolen by hackers</span> · Oct–Nov 2026</span>
+          <span style="font-size:3.4cqw;font-weight:700;color:var(--ink-dim)">₹51 Cr Malaysia · ₹26 Cr India — recovery uncertain</span>
+        </div>
+      </div>
+      <!-- Red flag 2: RBI dispute -->
+      <div class="glass warn row-chip" data-a="right:1.9:0.65">
+        <span class="ic red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></span>
+        <div style="display:flex;flex-direction:column;gap:1cqw">
+          <span class="t">RBI: net worth <span class="red-t">₹190 Cr</span> · Razorpay: ₹736 Cr</span>
+          <span style="font-size:3.4cqw;font-weight:700;color:var(--ink-dim)">₹546 Cr gap — dispute unresolved before IPO</span>
+        </div>
+      </div>
+      <!-- Red flag 3: Still at loss -->
+      <div class="glass warn row-chip" data-a="right:2.8:0.65">
+        <span class="ic red"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+        <div style="display:flex;flex-direction:column;gap:1cqw">
+          <span class="t">Net loss: <span class="red-t">₹391 Cr</span> (FY26) · ₹170 Cr (H1 FY27)</span>
+          <span style="font-size:3.4cqw;font-weight:700;color:var(--ink-dim)">Losses narrowing — but still not profitable</span>
+        </div>
+      </div>
+      <!-- Red flag 4: OFS — founders selling -->
+      <div class="glass warn row-chip" data-a="right:3.7:0.65">
+        <span class="ic red"><svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>
+        <div style="display:flex;flex-direction:column;gap:1cqw">
+          <span class="t">Tiger Global selling <span class="red-t">114M shares</span> in OFS</span>
+          <span style="font-size:3.4cqw;font-weight:700;color:var(--ink-dim)">Company gets none of OFS proceeds · co-founders sell 6M each</span>
+        </div>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══════════════════ S4 · BULL CASE ═══════════════════ -->
+  <section class="scene" id="s4">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot g"></i>THE BULL CASE</div>
+      <h2 class="h" data-split="0.35">Why it's still on watchlists</h2>
+      <div class="glass card" data-a="pop:0.9:0.7">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:3cqw">
+          <div>
+            <p class="lab">FY26 Revenue growth</p>
+            <p class="val big" style="color:#4f46e5">+16.9%</p>
+          </div>
+          <div>
+            <p class="lab">Loss improvement</p>
+            <p class="val big" style="color:#10b981">−68%</p>
+          </div>
+        </div>
+        <p class="sub">₹1,225 Cr loss (FY25) → ₹391 Cr (FY26) → ₹170 Cr (H1 FY27)</p>
+      </div>
+      <div class="glass row-chip" data-a="right:2.0:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></span>
+        <span class="t">5 top-tier banks backing the IPO</span>
+      </div>
+      <div class="glass card" data-a="pop:2.6:0.6" style="padding:3cqw 3.6cqw">
+        <p class="lab">Lead managers</p>
+        <p class="val" style="font-size:4.4cqw">Axis · Citi · JPMorgan · Kotak · Goldman Sachs</p>
+      </div>
+      <div class="glass row-chip" data-a="right:3.4:0.6">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <span class="t">Use of funds: AI · Cloud · International expansion</span>
+      </div>
+      <!-- Disclaimer -->
+      <div class="glass card" data-a="pop:4.0:0.55" style="background:rgba(240,240,255,0.80);padding:2.6cqw 3.6cqw">
+        <p style="margin:0;font-size:3.3cqw;font-weight:700;color:var(--ink-dim);text-align:center;line-height:1.4">Educational content only. Do your own research.<br>Price band not yet announced — watch SEBI filings.</p>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══════════════════ S5 · KEY NUMBERS ═══════════════════ -->
+  <section class="scene" id="s5">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot g"></i>KEY NUMBERS</div>
+      <h2 class="h" data-split="0.35">Razorpay IPO by the numbers</h2>
+      <div class="grid2">
+        <div class="glass card pillar" data-a="pop:1.0:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          <p class="lab">FY26 Revenue</p>
+          <p class="val" style="font-size:5.4cqw">₹4,400 Cr</p>
+          <p class="sub">+16.9% year-on-year</p>
+        </div>
+        <div class="glass card pillar" data-a="pop:1.25:0.55">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <p class="lab">Fresh issue</p>
+          <p class="val" style="font-size:5.4cqw">₹2,700 Cr</p>
+          <p class="sub">Company receives this</p>
+        </div>
+        <div class="glass warn card pillar" data-a="pop:1.5:0.55">
+          <span class="ic red"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+          <p class="lab">FY26 net loss</p>
+          <p class="val" style="font-size:5.4cqw;color:#dc2626">₹391 Cr</p>
+          <p class="sub">Down 68% from FY25</p>
+        </div>
+        <div class="glass warn card pillar" data-a="pop:1.75:0.55">
+          <span class="ic red"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+          <p class="lab">Cyber losses</p>
+          <p class="val" style="font-size:5.4cqw;color:#dc2626">₹77 Cr</p>
+          <p class="sub">Oct–Nov 2026 · 2 incidents</p>
+        </div>
+      </div>
+      <p class="src">Source: Business Standard · The Terminal Space · Dec 3, 2026 UDRHP</p>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+  <!-- ═══════════════════ S6 · CTA (isLast — no fade) ═══════════════════ -->
+  <section class="scene" id="s6">
+    <div class="inner">
+      <div class="tag-pill" data-a="drop:0.05:0.6"><i class="dot"></i>YOUR TAKE</div>
+      <h2 class="h" data-split="0.35">Will you apply for the Razorpay IPO?</h2>
+      <div class="glass card tk" data-a="pop:0.9:0.7" style="gap:3.4cqw">
+        <div class="tick" data-a="right:1.3:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">Read the red flags before applying</span>
+        </div>
+        <div class="tick" data-a="right:1.75:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">Wait for the price band announcement</span>
+        </div>
+        <div class="tick" data-a="right:2.2:0.5">
+          <span class="ic"><svg viewBox="0 0 24 24"><path class="ck" pathLength="1" d="M6 12.5l4 4 8-9"/></svg></span>
+          <span class="t">Only commit what you can afford to lose</span>
+        </div>
+      </div>
+      <div class="glass card" data-a="pop:2.9:0.65" style="text-align:center;padding:3.4cqw">
+        <p style="margin:0;font-size:5cqw;font-weight:800;color:var(--ink);line-height:1.3">Will you apply? Drop a YES or NO below</p>
+      </div>
+      <div class="follow-card" data-a="pop:3.6:0.65">
+        <div class="follow-av">FP</div>
+        <div class="follow-info">
+          <b>@finpulsemarkets</b>
+          <span>Daily market breakdowns · Follow for more</span>
+        </div>
+        <div class="follow-btn">Follow</div>
+      </div>
+    </div>
+    <div class="handle">@finpulsemarkets</div>
+  </section>
+
+</div><!-- /frame -->
+
+<script>
+/* =====================================================================
+   CONFIGURATION
+   ===================================================================== */
+var DURS  = [7, 7, 7, 7.5, 7, 9.5];  // 45.0 s total
+var OUT   = 0.4;
+var STARTS = [];
+(function(){ var a=0; DURS.forEach(function(d){ STARTS.push(a); a+=d; }); })();
+window.TOTAL = DURS.reduce(function(a,b){ return a+b; },0);
+
+/* =====================================================================
+   EASING
+   ===================================================================== */
+var clamp = function(x,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return Math.min(b,Math.max(a,x)); };
+var E = {
+  outCubic: function(x){ return 1 - Math.pow(1-x,3); },
+  outBack:  function(x){ var s=1.5,c=s+1; return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2); },
+  inCubic:  function(x){ return x*x*x; },
+  inOut:    function(x){ return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+};
+var $  = function(id){ return document.getElementById(id); };
+var NS = 'http://www.w3.org/2000/svg';
+
+/* =====================================================================
+   SPLIT HEADLINES
+   ===================================================================== */
+document.querySelectorAll('.h[data-split]').forEach(function(h){
+  var base = parseFloat(h.getAttribute('data-split'));
+  var words = h.textContent.trim().split(/\s+/);
+  h.textContent = '';
+  words.forEach(function(w,i){
+    var s = document.createElement('span'); s.className='w'; s.textContent=w;
+    s._a = { k:'up', s: base + i*0.08, d:0.6 };
+    h.appendChild(s);
+    if(i < words.length-1) h.appendChild(document.createTextNode(' '));
+  });
+});
+
+/* =====================================================================
+   GATHER ANIMATED ELEMENTS
+   ===================================================================== */
+var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+scenes.forEach(function(sc){
+  sc._els = [];
+  sc.querySelectorAll('[data-a]').forEach(function(el){
+    var p = el.getAttribute('data-a').split(':');
+    el._a = { k:p[0], s:parseFloat(p[1]), d:parseFloat(p[2]) };
+    sc._els.push(el);
+  });
+  sc.querySelectorAll('.h .w').forEach(function(el){ sc._els.push(el); });
+  sc._glass = Array.prototype.slice.call(sc.querySelectorAll('.glass'));
+});
+
+function applyAnim(el,t){
+  var a=el._a, p=clamp((t-a.s)/a.d), e=E.outCubic(p), b=E.outBack(p), o=clamp(p*2), x=0, y=0, s=1;
+  if(a.k==='pop'){ s=0.86+0.14*b; y=(1-e)*6; }
+  else if(a.k==='up'){ y=(1-e)*7; }
+  else if(a.k==='drop'){ y=-(1-e)*6; s=0.94+0.06*b; }
+  else if(a.k==='left'){ x=-(1-e)*18; }
+  else if(a.k==='right'){ x=(1-e)*18; }
+  el.style.opacity = o;
+  el.style.transform = 'translate('+x.toFixed(3)+'cqw,'+y.toFixed(3)+'cqw) scale('+s.toFixed(4)+')';
+}
+
+/* =====================================================================
+   BACKGROUND ORBS
+   ===================================================================== */
+function blob(el,color,size,x,y){
+  el.style.width=size+'cqw'; el.style.height=size+'cqw';
+  el.style.left=x+'cqw'; el.style.top=y+'cqw';
+  el.style.background='radial-gradient(closest-side,'+color+' 0%,'+color+' 38%,rgba(0,0,0,0) 100%)';
+}
+blob($('b1'),'rgba(79,70,229,0.85)',140,-45,-50);  // indigo top-left
+blob($('b2'),'rgba(245,158,11,0.70)',90, 60, 70);  // gold mid-right
+blob($('b3'),'rgba(239,68,68,0.52)', 110,20,130);  // red centre-low
+blob($('b4'),'rgba(14,165,233,0.40)',70, 55,110);  // sky mid
+function orbs(T){
+  $('b1').style.transform='translate('+(9*Math.sin(T*0.44)).toFixed(2)+'cqw,'+(7*Math.cos(T*0.37)).toFixed(2)+'cqw)';
+  $('b2').style.transform='translate('+(-10*Math.sin(T*0.35+1)).toFixed(2)+'cqw,'+(9*Math.cos(T*0.40)).toFixed(2)+'cqw)';
+  $('b3').style.transform='translate('+(10*Math.cos(T*0.32)).toFixed(2)+'cqw,'+(-9*Math.sin(T*0.39+2)).toFixed(2)+'cqw)';
+  $('b4').style.transform='translate('+(-8*Math.cos(T*0.49+1)).toFixed(2)+'cqw,'+(8*Math.sin(T*0.46)).toFixed(2)+'cqw)';
+}
+
+/* =====================================================================
+   SCENE 1 — RALLY THEN SLAM
+   ===================================================================== */
+function s1(t){
+  // IPO number pulse glow
+  var glow = 0.5 + 0.5*Math.sin(t*5);
+  var el = $('iponum');
+  if(el) el.style.textShadow='0 0 '+(2+glow*2).toFixed(1)+'cqw rgba(245,158,11,'+(0.4+glow*0.3).toFixed(2)+')';
+}
+
+/* =====================================================================
+   SCENE 2 — IPO STRUCTURE (bar chart)
+   ===================================================================== */
+function s2(t){
+  // Animated bars: FY25=20.5h, FY26=24h, H1=14h (of 29 total chart height)
+  var p1 = E.outCubic(clamp((t-3.3)/0.7));
+  var p2 = E.outCubic(clamp((t-3.5)/0.7));
+  var p3 = E.outCubic(clamp((t-3.7)/0.7));
+  function bar(id,yFull,p){
+    var el=$('bar'+id); if(!el) return;
+    var h=yFull*p; el.setAttribute('y',29-h); el.setAttribute('height',h>0?h:0);
+  }
+  bar('1',20,p1); bar('2',24,p2); bar('3',14,p3);
+  var v1=$('v1'),v2=$('v2'),v3=$('v3'),grw=$('grwl');
+  if(v1) v1.setAttribute('opacity',(p1*2).toFixed(2));
+  if(v2) v2.setAttribute('opacity',(p2*2).toFixed(2));
+  if(v3) v3.setAttribute('opacity',(p3*2).toFixed(2));
+  if(grw) grw.setAttribute('opacity',(clamp((t-4.2)/0.6)*1).toFixed(2));
+}
+
+/* =====================================================================
+   SCENE 3 — RED FLAGS (no special animation beyond applyAnim)
+   ===================================================================== */
+function s3(t){ /* handled by applyAnim */ }
+
+/* =====================================================================
+   SCENE 4 — BULL CASE
+   ===================================================================== */
+function s4(t){ /* handled by applyAnim */ }
+
+/* =====================================================================
+   SCENE 5 — KEY NUMBERS
+   ===================================================================== */
+function s5(t){ /* handled by applyAnim */ }
+
+/* =====================================================================
+   SCENE 6 — CTA (isLast — no fade)
+   ===================================================================== */
+var cks = Array.prototype.slice.call(document.querySelectorAll('.ck'));
+cks.forEach(function(c){ c.style.strokeDasharray='1'; c.style.strokeDashoffset='1'; });
+function s6(t){
+  cks.forEach(function(c,i){
+    c.style.strokeDashoffset=(1-E.outCubic(clamp((t-(1.5+i*0.45))/0.35))).toFixed(4);
+  });
+}
+
+var FX = [s1, s2, s3, s4, s5, s6];
+var IS_LAST = [false, false, false, false, false, true];
+
+/* =====================================================================
+   AUDIO ENGINE (Web Audio API · 10 SFX · fires on first user tap)
+   ===================================================================== */
+var AC=null, SFX_CUES=[], fired={};
+function ensureAC(){
+  if(!AC) try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+}
+function mkTone(freq,dur,type,amp){
+  if(!AC) return;
+  try{
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,AC.currentTime);
+    g.gain.linearRampToValueAtTime(amp||0.25,AC.currentTime+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime+dur+0.05);
+  }catch(e){}
+}
+var SFX = {
+  whoosh:       function(){ mkTone(300,0.3,'sawtooth',0.12); },
+  tick:         function(){ mkTone(900,0.06,'square',0.18); },
+  beep:         function(){ mkTone(440,0.10,'sine',0.22); },
+  final_beep:   function(){ mkTone(660,0.20,'sine',0.20); },
+  reveal_whoosh:function(){ mkTone(200,0.4,'sawtooth',0.14); },
+  impact:       function(){ mkTone(80,0.25,'square',0.3); },
+  swoosh:       function(){ mkTone(250,0.28,'sawtooth',0.13); },
+  glass_pop:    function(){ mkTone(1100,0.07,'sine',0.20); },
+  ding:         function(){ mkTone(880,0.28,'sine',0.18); },
+  pulse:        function(){ mkTone(220,0.18,'sine',0.15); }
+};
+// Cue: [absolute_T, sfx_name, vol_scale]
+var CUE_LIST=[
+  [0.05,'whoosh',1],[0.9,'glass_pop',1],[2.2,'impact',1],[3.1,'impact',0.8],[4.1,'swoosh',0.8],
+  [7.05,'reveal_whoosh',1],[7.9,'ding',1],[11.0,'tick',0.9],[13.5,'tick',0.9],
+  [14.05,'reveal_whoosh',1],[15.1,'beep',1],[16.0,'beep',1],[16.9,'beep',1],[17.8,'beep',0.8],
+  [21.05,'swoosh',1],[22.5,'ding',0.9],[24.0,'tick',0.8],[26.5,'tick',0.8],
+  [28.05,'swoosh',1],[29.1,'tick',0.9],[30.4,'tick',0.9],[31.7,'tick',0.9],[32.95,'tick',0.9],
+  [35.55,'reveal_whoosh',1],[36.6,'glass_pop',0.9],[38.5,'ding',1],[40.0,'ding',0.8],[41.5,'pulse',1],
+  [44.5,'final_beep',1]
+];
+document.addEventListener('click',function(){
+  ensureAC();
+  if(AC && AC.state==='suspended') AC.resume();
+},{ once:true });
+function checkCues(T){
+  if(!AC) return;
+  CUE_LIST.forEach(function(c){
+    var key=c[0].toFixed(2);
+    if(!fired[key] && T>=c[0]-0.017){ // ~0.5 frame tolerance
+      fired[key]=1;
+      SFX[c[1]] && SFX[c[1]]();
+    }
+  });
+}
+
+/* =====================================================================
+   MUSIC (injected by render.py via ffmpeg; played by Instagram/browser)
+   ===================================================================== */
+
+/* =====================================================================
+   MASTER DRIVER — setT(seconds)
+   ===================================================================== */
+window.setT = function(T){
+  orbs(T);
+  checkCues(T);
+  var i=0;
+  for(var k=0;k<STARTS.length;k++) if(T>=STARTS[k]-1e-6) i=k;
+  var t = T - STARTS[i], d = DURS[i];
+  scenes.forEach(function(sc,k){ sc.classList.toggle('on', k===i); });
+  var sc = scenes[i];
+  sc._els.forEach(function(el){ applyAnim(el,t); });
+  FX[i](t);
+  sc._glass.forEach(function(g,gi){
+    var q = ((t*0.45+gi*0.27)%1);
+    g.style.setProperty('--sw',(q<0.45?(-130+260*(q/0.45)):160).toFixed(1)+'%');
+  });
+  // Exit fade — SKIP on last scene (isLast guard)
+  if(!IS_LAST[i]){
+    var o = clamp((t-(d-OUT))/OUT), inner=sc.querySelector('.inner');
+    inner.style.opacity = 1 - E.inCubic(o);
+    inner.style.transform = 'translateY('+(-2*E.inCubic(o)).toFixed(3)+'cqw)';
+  } else {
+    var inner=sc.querySelector('.inner');
+    inner.style.opacity = '1';
+    inner.style.transform = 'none';
+  }
+  // Tag pill float
+  var pill=sc.querySelector('.tag-pill');
+  if(pill){ pill.style.transform=(pill.style.transform||'').replace(/translateY\([^)]+\)/,'')+' translateY('+(Math.sin(T*2)*0.5).toFixed(3)+'cqw)'; }
+};
+
+// Initialise at cover frame
+setT(0.5);
+</script>
+</body>
+</html>
